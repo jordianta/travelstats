@@ -494,13 +494,6 @@ function createLineChart(dataValues, labelsValues, labelName, canvasID) {
 	var myLineChart = new Chart(ctx).Line(data, lineOptions);	
 }
 
-function createPolarAreaChart(data, canvasID) {
-		
-	var ctx = $("#" + canvasID).get(0).getContext("2d");
-	
-	var myPolarChart = new Chart(ctx).Polar(data, polarAreaOptions);	
-}
-
 function createBarChart(dataValues, labelsValues, labelName, canvasID) {
 	
 	var data = {

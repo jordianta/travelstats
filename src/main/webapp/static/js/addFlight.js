@@ -12,10 +12,6 @@ function initializeAll() {
         addFlight();
     });
 
-    $(function () {
-        $("#tabs").tabs();
-    });
-
 
     $("#distance").click(function () {
         var origin = $("#origin option:selected").val();

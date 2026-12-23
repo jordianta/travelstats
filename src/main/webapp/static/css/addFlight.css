@@ -33,13 +33,6 @@ body {
   background: #FFFFFF;
 }
 
-.container {
-  max-width: 400px;
-  width: 100%;
-  margin: 0 auto;
-  position: relative;
-}
-
 fieldset {
   border: medium none !important;
   margin: 0 0 10px;

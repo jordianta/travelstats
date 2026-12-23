@@ -83,10 +83,6 @@
 	vertical-align:middle;
 }
 
-.flightInfoPanel .travellers {
-    font-size: 12px;
-}
-
 .flightInfoPanel .separator > div{
     width: 1px;
     background: #CADCFC;/*white;*/

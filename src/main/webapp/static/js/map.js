@@ -103,12 +103,8 @@ function getYearsColors() {
     return yearsColors;
 }
 
-var mapFills = {};
-var countries = {};
 var currentPointers = [];
-var lastUpdateTimestamp = new Date();
 var flights = loadFlights();
-var currentYear = 0;
 var selectedYears = [];
 var tmpArchInsertedTimeOut;
 var currentAnimationSpeed = DEFAULT_ANIMATION_SPEED;
@@ -155,27 +151,13 @@ function initializeMap() {
     archChargeFlights(map);
 }
 
-function getData() {
-
-    var values = {};
-
-    $.each(countries, function (i, country) {
-        var item = { fillKey: country};
-        values[country] = item;
-    });
-    return values;
-}
-
 function getColor(year) {
 	
 	var color = "#000000";
 	
-	console.log(year);
 	
 	$.each(YEARS_COLORS, function(index, element) {
-		console.log(element);
 		if(element.year == year) {
-			console.log("OK " + element.color);
 			color = element.color;			
 		}		
 	});
@@ -250,8 +232,6 @@ function tempArchInsert(map, archsToInsert, archsInserted) {
 
         clearCityLabels();
 
-       /* createCityLabel(map, arch.origin.latitude, arch.origin.longitude, arch.originCity);
-        createCityLabel(map, arch.destination.latitude, arch.destination.longitude, arch.destinationCity);*/
 
         //paint the flight data into the lower panel
 		if(animated) {
@@ -274,7 +254,6 @@ function tempArchInsert(map, archsToInsert, archsInserted) {
             animationSpeed: currentAnimationSpeed
         });
 
-        //setTimeout(function () {createCityLabel(map, arch.destination.latitude, arch.destination.longitude, arch.destinationCity)}}, DEFAULT_ANIMATION_SPEED);
 
         tmpArchInsertedTimeOut = setTimeout(function () {
             tempArchInsert(map, archsToInsert, archsInserted)
@@ -291,34 +270,7 @@ function tempArchInsert(map, archsToInsert, archsInserted) {
 		
 		hideFlightPanel();	
 		
-        /*setTimeout(function () {
-            archReload();
-        }, currentAnimationSpeed);*/
     }
-}
-
-function createCityLabel(map, lat, lng, cityCode) {
-
-    var coords = map.latLngToXY(lat, lng);
-    var x = coords[0];
-    var y = coords[1];
-
-    if ($("#datamaps-hoverover-" + cityCode).length) {
-        return;
-    }
-
-    $("#"+DATA_MAP_CONTAINER).append('<div class="datamaps-hoverover" id="datamaps-hoverover-' + cityCode + '" style="z-index: 10001; position: absolute; display: block; top: ' + y + 'px; left: ' + x + 'px;"><div class="hoverinfoBubble">' + cityCode + '</div></div>')
-
-    /*var width = $("#datamaps-hoverover-" + id)[0].offsetWidth;
-     var height = $("#datamaps-hoverover-" + id)[0].offsetHeight;
-
-     var leftValue = $("#datamaps-hoverover-" + id).position().left;
-     var topValue = $("#datamaps-hoverover-" + id).position().top;
-
-     leftValue = leftValue - width / 2 + 10;
-     topValue = topValue - height / 2 + 10;
-
-     $("#datamaps-hoverover-" + id).css({ top: topValue + 'px', left: leftValue + 'px'});*/
 }
 
 function clearCityLabels() {
@@ -352,15 +304,6 @@ function createBubbles(map, latOrigin, lngOrigin, latDestination, lngDestination
             highlightOnHover: false
         }
     );
-}
-
-function paintCurrentDate (){
-    var DATE_CONTAINER = "depDateFlightInfoPanel";
-    var currentDate = new Date();
-    var day = ('0' + currentDate.getDate()).slice(-2);
-    var month = ('0' + (currentDate.getMonth() + 1)).slice(-2);
-    var year = currentDate.getFullYear();
-    document.getElementById(DATE_CONTAINER).innerHTML = day+"/"+month+"/"+year;
 }
 
 function loadFlights() {
@@ -402,7 +345,6 @@ function setEvents() {
 					$(this).css("visibility", "hidden");
 				});
 			}			
-			console.log("remove " + year); 
 		} else {
 			$(this).css('background-color', getColor(year));
 			selectedYears.push(year);
@@ -414,7 +356,6 @@ function setEvents() {
 					$(this).css("visibility", "visible");
 				});
 			}
-			console.log("push " + year); 
 		}
 	});	
 	
@@ -478,20 +419,6 @@ function showAllArchs() {
 function hideAllArchs() {
 	$("[id^=datamaps-arc-]").each(function() {
 		$(this).css("visibility", "hidden");
-	});
-}
-
-function fillSelectedYears() {
-	
-	selectedYears = [];
-
-	$("[id^=checkYear]").each(function() {
-
-		var id = $(this).attr('id');
-
-		var year = id.substring(id.indexOf("checkYear") + 9);
-		
-		selectedYears.push(year);
 	});
 }
 
