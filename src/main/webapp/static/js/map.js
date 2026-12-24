@@ -30,6 +30,8 @@ var YEARS = [1996,
             2023,
             2024,
             2025,
+            2026,
+            2027
             ]
 
 function getColorArray() {

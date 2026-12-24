@@ -18,7 +18,7 @@ img{max-width:100%;}
 /*end reset*/
 /****-----start-body----****/
 body{
-	background-color:#00246B;
+	background-color:var(--color-primary);
 }
 .main{
 	margin:7em auto 0;
@@ -92,7 +92,7 @@ input[type="text"]:hover,input[type="Password"]:hover,#active{
 	margin-right: 11px;
 }
 .submit input[type="submit"] {
-	background: #CADCFC;
+	background: var(--color-light);
 	border: none;
 	outline: none;
 	padding: 0.55em 1.3em 0.6em;
@@ -111,7 +111,7 @@ input[type="text"]:hover,input[type="Password"]:hover,#active{
 	font-weight: 600;
 }
 .submit input[type="submit"]:hover{
-	background:#8AB6F9;
+	background:var(--color-accent);
 }
 
 .forget-pass a {
@@ -283,7 +283,7 @@ input[type="text"]:hover,input[type="Password"]:hover,#active{
 	font-family: Harabara;
 	font-size: 50px;
 	font-weight: bold;
-	color: #8AB6F9;
+	color: var(--color-accent);
 	text-align:center;
 	padding-top: 5%;
 	/*text-transform: uppercase;*/
@@ -294,7 +294,7 @@ input[type="text"]:hover,input[type="Password"]:hover,#active{
 	font-family: Harabara;
 	font-size: 70px;
 	font-weight: bold;
-	color: #CADCFC;
+	color: var(--color-light);
 	/*text-transform: uppercase;*/
 }
 

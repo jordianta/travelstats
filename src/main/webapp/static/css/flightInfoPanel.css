@@ -16,7 +16,7 @@
     /*margin: 0px auto 0 auto;*/
 	position:absolute;
     display: table;
-    color: #00246B;/*#333;*/
+    color: var(--color-primary);/*#333;*/
 	padding-left:35%;
 /* 	padding-right:5%; */
     vertical-align: middle;
@@ -24,7 +24,7 @@
 
 .flightInfoPanel .panel {
     display: table-row;
-	border-color:#CADCFC;
+	border-color:var(--color-light);
 	border: 5px;
 }
 
@@ -61,16 +61,8 @@
     font-weight: bold;
 }
 
-.flightInfoPanel .date {
-    font-size: 15px;
-    font-weight: bold;
-}
-
-.flightInfoPanel .carrier {
-    font-size: 15px;
-    font-weight: bold;
-}
-
+.flightInfoPanel .date,
+.flightInfoPanel .carrier,
 .flightInfoPanel .distance {
     font-size: 15px;
     font-weight: bold;
@@ -85,7 +77,7 @@
 
 .flightInfoPanel .separator > div{
     width: 1px;
-    background: #CADCFC;/*white;*/
+    background: var(--color-light);/*white;*/
     position: relative;
     height: 30px;
     display: block;
