@@ -20,7 +20,7 @@
     left: 0px;
     font-size: 20px;
     font-weight: bold;
-    font-family: Verdana;
+    font-family: var(--font-base);
     height: 60px;
     line-height: 60px;
     overflow: hidden;
@@ -32,7 +32,7 @@
     margin-left: 5%;
     font-size: 10px;
     font-weight: bold;
-    font-family: Verdana;
+    font-family: var(--font-base);
 	
 }
 
@@ -42,7 +42,7 @@
 }
 
 #filterPanel td{
-	background-color:rgb(211, 216, 222);
+	background-color:var(--color-border);
 	border-collapse: separate;
 	border-spacing: 10px;
 	cursor: pointer;
@@ -50,8 +50,8 @@
 }
 
 #filterPanel th {	
-	color: black;
-	font-family: Helvetica, Arial, sans-serif;
+	color: var(--color-text);
+	font-family: var(--font-base);
 	font-size: 13px;
 	font-weight: bold;
 }
@@ -64,10 +64,10 @@
 }
 
 .checkAnimated-selected {
-	color: red;
+	color: var(--color-accent);
 }
 
 .checkAnimated-unselected {
-	color: black;
+	color: var(--color-text);
 }
 	

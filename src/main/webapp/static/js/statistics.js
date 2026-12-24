@@ -274,12 +274,12 @@ function createLineChart(dataValues, labelsValues, labelName, canvasID) {
 		datasets: [
 			{
 				label: labelName,
-				fillColor: "#CADCFC",
-				strokeColor: "#00246B",
-				pointColor: "#8AB6F9",
-				pointStrokeColor: "#0073EA",
-				pointHighlightFill: "#8AB6F9",
-				pointHighlightStroke: "#00246B",
+				fillColor: "#DBEAFE",
+				strokeColor: "#2563EB",
+				pointColor: "#F59E0B",
+				pointStrokeColor: "#2563EB",
+				pointHighlightFill: "#F59E0B",
+				pointHighlightStroke: "#2563EB",
 				data: dataValues
 			}]
 	};
@@ -296,9 +296,9 @@ function createBarChart(dataValues, labelsValues, labelName, canvasID) {
 		datasets: [
 			{
 				label: labelName,
-				fillColor: "#CADCFC",
-				strokeColor: "#00246B",
-				highlightFill: "#8AB6F9",
+				fillColor: "#DBEAFE",
+				strokeColor: "#2563EB",
+				highlightFill: "#F59E0B",
 				highlightStroke: "00246B",
 				data: dataValues
 			}]

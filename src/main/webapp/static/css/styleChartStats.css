@@ -3,19 +3,19 @@
 }
 
 .flightsSummaryTotal {
-    color:black;
+    color: var(--color-text);
 	font-weight: bold;
 	font-size: 13px;
 }
 
 .flightsSummaryMax {
-    color: green;
+    color: var(--color-success);
 	font-weight: bold;
 	font-size: 13px;
 }
 
 .flightsSummaryMin {
-    color: red;
+    color: var(--color-danger);
 	font-weight: bold;
 	font-size: 13px;
 }
@@ -32,7 +32,7 @@
 
 #flightsSummaryDiv, #allFlightsDiv, #airportsSummaryDiv,
 #flightsSummary, #allFlights, #airportsSummary {
-    font-family: Helvetica, Arial, sans-serif;
+    font-family: var(--font-base);
     font-size: 11px;
     font-weight: bold;
 }
@@ -52,7 +52,7 @@
 	height:100%;
 	padding-right: 2%;
 	padding-left: 2%;
-	border-color: black;
+	border-color: var(--color-border);
 }
 
 #tabs {
@@ -81,16 +81,16 @@
 	color: var(--color-primary) !important;
 }
 .ui-widget-header {
-    background: white !important;
+    background: var(--color-surface) !important;
     border: 0px !important;
 }
 
 .ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited {
-	background-color: white;
+	background-color: var(--color-surface);
     color: var(--color-primary) !important;
 }
 
 .ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited, .ui-state-active a:hover{
     background-color: var(--color-primary) !important;
-    color: var(--color-light) !important;
+    color: var(--color-surface) !important;
 }

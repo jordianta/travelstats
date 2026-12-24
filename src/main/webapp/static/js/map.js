@@ -2,11 +2,11 @@ var DEFAULT_ANIMATION_SPEED = 3000;
 var MAP_CONTAINER = "map-canvas";
 var DATA_MAP_CONTAINER ="datamaps-container";
 var BUBBLE_RADIUS = 10;
-var BUBBLE_COLOR_ORIGIN = "#CADCFC";//"rgba(184,33,58, 0.75)";
-var BUBBLE_COLOR_DESTINATION = "#CADCFC";//"rgba(184,33,58, 0.75)";//"rgba(255, 0, 0, 0.75)";
-var BUBBLE_COLOR_POINT = "#00246B";
+var BUBBLE_COLOR_ORIGIN = "#DBEAFE";//"rgba(184,33,58, 0.75)";
+var BUBBLE_COLOR_DESTINATION = "#DBEAFE";//"rgba(184,33,58, 0.75)";//"rgba(255, 0, 0, 0.75)";
+var BUBBLE_COLOR_POINT = "#0B2E59";
 var MAXIMUM_NUMBER_OF_ARCHES = 0; // if 0 --> no maximum number of arches
-var FILL_COLOR = "rgb(211, 216, 222)";
+var FILL_COLOR = "#E2E8F0";
 var YEARS = []; // filled from the flights
 var YEARS_PER_ROW = 4;
 

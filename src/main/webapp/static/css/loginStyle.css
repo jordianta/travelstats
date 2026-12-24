@@ -18,7 +18,7 @@ img{max-width:100%;}
 /*end reset*/
 /****-----start-body----****/
 body{
-	background-color:var(--color-primary);
+	background-color:var(--color-navy);
 }
 .main{
 	margin:7em auto 0;
@@ -32,10 +32,10 @@ body{
 	position:relative;
 	background: #fff;
 	padding: 2em 2em;
-	border-radius: 0.3em;
-	-webkit-border-radius: 0.3em;
-	-o-border-radius: 0.3em;
-	-moz-border-radius: 0.3em;
+	border-radius: var(--radius-md);
+	-webkit-border-radius: var(--radius-md);
+	-o-border-radius: var(--radius-md);
+	-moz-border-radius: var(--radius-md);
 }
 .inset:before{
 	content: '';
@@ -52,20 +52,20 @@ body{
 form span {
 	display: block;
 	font-size: 1em;
-	color: #787878;
+	color: var(--color-muted);
 	padding-bottom: 5px;
 	font-weight: 600;
-	font-family: 'Open Sans', sans-serif;
+	font-family: var(--font-base);
 }
 input[type="text"],input[type="Password"] {
 	padding: 9px;
 	width: 90%;
 	font-size: 1.1em;
 	margin: 18px 0px;
-	border: 2px solid#EAEEF1;
-	color: #666666;
-	background:#EAEEF1;
-	font-family: 'Open Sans', sans-serif;
+	border: 2px solid var(--color-border);
+	color: var(--color-text);
+	background:var(--color-bg);
+	font-family: var(--font-base);
 	font-weight:600;
 	margin-left: 5px;
 	outline:none;
@@ -77,7 +77,7 @@ input[type="text"],input[type="Password"] {
 }
 input[type="text"]:hover,input[type="Password"]:hover,#active{
 	background:#fff;
-	border:2px solid #609EC3;
+	border:2px solid var(--color-primary);
 	outline:none;
 }
 .sign {
@@ -92,18 +92,18 @@ input[type="text"]:hover,input[type="Password"]:hover,#active{
 	margin-right: 11px;
 }
 .submit input[type="submit"] {
-	background: var(--color-light);
+	background: var(--color-primary);
 	border: none;
 	outline: none;
-	padding: 0.55em 1.3em 0.6em;
+	padding: 0.55em var(--radius-sm) 0.6em;
 	cursor: pointer;
-	font-family: 'Open Sans', sans-serif;
+	font-family: var(--font-base);
 	color: #FFF;
 	font-size: 0.9em;
-	border-radius: 1.3em;
-	-webkit-border-radius: 1.3em;
-	-moz-border-radius: 1.3em;
-	-o-border-radius: 1.3em;
+	border-radius: var(--radius-sm);
+	-webkit-border-radius: var(--radius-sm);
+	-moz-border-radius: var(--radius-sm);
+	-o-border-radius: var(--radius-sm);
 	transition: 0.5s all;
 	-webkit-transition: 0.5s all;
 	-moz-transition: 0.5s all;
@@ -111,12 +111,12 @@ input[type="text"]:hover,input[type="Password"]:hover,#active{
 	font-weight: 600;
 }
 .submit input[type="submit"]:hover{
-	background:var(--color-accent);
+	background:var(--color-navy);
 }
 
 .forget-pass a {
 	float: right;
-	color:#898888;
+	color:var(--color-muted);
 	font-size: 0.95em;
 	margin-top: 13px;
 	transition: 0.5s all;
@@ -124,7 +124,7 @@ input[type="text"]:hover,input[type="Password"]:hover,#active{
 	-moz-transition: 0.5s all;
 	-o-transition: 0.5s all;
 	font-weight: 600;
-	font-family: 'Open Sans', sans-serif;
+	font-family: var(--font-base);
 }
 .forget-pass a:hover {
 	text-decoration: underline;
@@ -135,12 +135,12 @@ input[type="text"]:hover,input[type="Password"]:hover,#active{
 	margin: 2em auto 0;
 }
 .copy-right p {
-	color: #1567A5;
+	color: var(--color-primary);
 	font-size: 1em;
-	font-family: 'Open Sans', sans-serif;
+	font-family: var(--font-base);
 }
 .copy-right p a {
-	font-family: 'Open Sans', sans-serif;
+	font-family: var(--font-base);
 	font-size: 1em;
 	font-weight: 600;
 	color: #FFF;
@@ -294,21 +294,21 @@ input[type="text"]:hover,input[type="Password"]:hover,#active{
 	font-family: Harabara;
 	font-size: 70px;
 	font-weight: bold;
-	color: var(--color-light);
+	color: var(--color-surface);
 	/*text-transform: uppercase;*/
 }
 
 .login-error {
-    font-family: 'Open Sans', sans-serif;
+    font-family: var(--font-base);
     font-size: 20px;
     font-weight: bold;
-    color: rgb(252, 3, 5);
+    color: var(--color-danger);
     text-align: center;
 }
 .logout-success{
-    font-family: 'Open Sans', sans-serif;
+    font-family: var(--font-base);
     font-size: 20px;
     font-weight: bold;
-    color: rgb(37, 130, 8);
+    color: var(--color-success);
     text-align: center;
 }

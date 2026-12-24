@@ -1,7 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Common design tokens: change colors, fonts and shapes here */
 :root {
-    --color-primary: #00246B;
-    --color-light: #CADCFC;
-    --color-accent: #8AB6F9;
+    --color-navy: #0B2E59;
+    --color-primary: #2563EB;
+    --color-accent: #F59E0B;
+    --color-light: #DBEAFE;
+    --color-bg: #F5F7FB;
+    --color-surface: #FFFFFF;
+    --color-text: #111827;
+    --color-muted: #6B7280;
+    --color-border: #E5E7EB;
+    --color-success: #15803D;
+    --color-danger: #B91C1C;
+    --font-base: 'Inter', Helvetica, Arial, sans-serif;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --shadow-card: 0 1px 3px rgba(17, 24, 39, 0.1);
+}
+
+body, input, select, textarea, button,
+body .ui-widget, body .ui-widget input, body .ui-widget select, body .ui-widget button {
+    font-family: var(--font-base);
+}
+
+body {
+    color: var(--color-text);
+    background-color: var(--color-bg);
 }
 
 @font-face { font-family: HalloSans; src: url('../fonts/Hallo sans.otf'); } 
