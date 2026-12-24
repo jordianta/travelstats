@@ -1,18 +1,25 @@
 function initializeAll() {
 
-    var airports = loadJson("/api/airports");
-    var carriers = loadJson("/api/carriers");
-
-    createSelectOptionsForAirports(airports, "origin");
-    createSelectOptionsForAirports(airports, "destination");
-    createSelectOptionsForCarriers(carriers);
-
     $('#addFlightForm').on('submit', function (e) {
         e.preventDefault();
         addFlight();
     });
 
 
+    $.when(loadJson("/api/airports"), loadJson("/api/carriers"))
+        .done(function (airportsResponse, carriersResponse) {
+            var airports = airportsResponse[0];
+            var carriers = carriersResponse[0];
+
+            createSelectOptionsForAirports(airports, "origin");
+            createSelectOptionsForAirports(airports, "destination");
+            createSelectOptionsForCarriers(carriers);
+            setFieldHelpers(airports, carriers);
+        });
+}
+
+// Clicking "distance" or "number" fills them in from the selected values
+function setFieldHelpers(airports, carriers) {
     $("#distance").click(function () {
         var origin = $("#origin option:selected").val();
         var destination = $("#destination option:selected").val();

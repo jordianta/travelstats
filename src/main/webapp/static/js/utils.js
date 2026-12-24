@@ -6,12 +6,9 @@ function logout() {
 	$("#logoutForm").submit();
 }
 
+// Loads a JSON resource from the API. Returns a promise.
 function loadJson(url) {
-    var response = $.ajax({
-        dataType: "json",
-        url: url,
-        async: false
-    }).responseText;
-
-    return JSON.parse(response);
+    return $.getJSON(url).fail(function (request, status, error) {
+        console.error("Could not load " + url + ": " + request.status + " " + error);
+    });
 }

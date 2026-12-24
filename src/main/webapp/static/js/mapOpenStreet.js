@@ -12,7 +12,7 @@ var mapPinIconNew = L.icon({
 
 function initializeAll() {
 	createMap();
-	addPlaces(loadPlaces());
+	refreshPlaces();
 }
 
 // initialize map
@@ -35,8 +35,12 @@ function createMap() {
     });
 }
 
-function loadPlaces() {
-    return loadJson("/api/places");
+// Replaces the markers on the map with the saved places
+function refreshPlaces() {
+    loadJson("/api/places").done(function (places) {
+        deleteAllPlaces();
+        addPlaces(places);
+    });
 }
 
 function addPlaces(places) {
@@ -63,8 +67,7 @@ function deletePlace(id) {
         type: "DELETE",
         url: "/api/places/" + id,
         success: function(msg){
-            deleteAllPlaces();
-            addPlaces(loadPlaces());
+            refreshPlaces();
         }
     });
 }
@@ -98,8 +101,7 @@ function addPlace(latitude, longitude, name) {
         data: JSON.stringify({ "latitude": latitude, "longitude": longitude, "name": name }),
 	    contentType: "application/json; charset=utf-8",
         success: function(msg){
-            deleteAllPlaces();
-            addPlaces(loadPlaces());
+            refreshPlaces();
         }
     });
 }

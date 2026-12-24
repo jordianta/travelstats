@@ -3,17 +3,24 @@ var flightsStatsByCarrier;
 
 function initializeAll() {
 
-    flightsStatsByYear = loadJson("/api/stats/flights/year");
-    flightsStatsByCarrier = loadJson("/api/stats/flights/carrier");
+    $.when(
+        loadJson("/api/stats/flights/year"),
+        loadJson("/api/stats/flights/carrier"),
+        loadJson("/api/flights"),
+        loadJson("/api/stats/airports")
+    ).done(function (yearResponse, carrierResponse, flightsResponse, airportsResponse) {
+        flightsStatsByYear = yearResponse[0];
+        flightsStatsByCarrier = carrierResponse[0];
 
-    createAverageData();
-    createFlightStatsTable();
-    createYearCharts();
-    createCarrierCharts();
-    createAllFlightsTable(loadJson("/api/flights"));
-    createAirportsStatsTable(loadJson("/api/stats/airports"));
+        createAverageData();
+        createFlightStatsTable();
+        createYearCharts();
+        createCarrierCharts();
+        createAllFlightsTable(flightsResponse[0]);
+        createAirportsStatsTable(airportsResponse[0]);
 
-    $("#tabs").tabs();
+        $("#tabs").tabs();
+    });
 }
 
 function createAverageData() {

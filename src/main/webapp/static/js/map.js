@@ -7,32 +7,8 @@ var BUBBLE_COLOR_DESTINATION = "#CADCFC";//"rgba(184,33,58, 0.75)";//"rgba(255, 
 var BUBBLE_COLOR_POINT = "#00246B";
 var MAXIMUM_NUMBER_OF_ARCHES = 0; // if 0 --> no maximum number of arches
 var FILL_COLOR = "rgb(211, 216, 222)";
-var YEARS = [1996,
-            2000,
-            2005,
-            2006,
-            2007,
-            2008,
-            2009,
-            2010,
-            2011,
-            2012,
-            2013,
-            2014,
-            2015,
-            2016,
-            2017,
-            2018,
-            2019,
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026,
-            2027
-            ]
+var YEARS = []; // filled from the flights
+var YEARS_PER_ROW = 4;
 
 function getColorArray() {
 
@@ -93,7 +69,7 @@ function colorIsTooDarkOrTooLight(r, g, b) {
     return darkness < 90 && darkness < 120;
 }
 
-var YEARS_COLORS = getYearsColors();
+var YEARS_COLORS = [];
 
 function getYearsColors() {
     var colorArray = getColorArray();
@@ -116,16 +92,41 @@ var mapContainerOriginalHeight;
 
 function initializeAll() {
 
-    flights = loadJson("/api/flights");
-
     mapContainerOriginalWidth = document.getElementById(MAP_CONTAINER).clientWidth;
     mapContainerOriginalHeight = document.getElementById(MAP_CONTAINER).clientHeight;
 
-	setEvents();
-	
-	checkAllYearsSelectors();
-	
-	initializeMap();
+    loadJson("/api/flights").done(function (loadedFlights) {
+        flights = loadedFlights;
+        YEARS = getFlightYears(flights);
+        YEARS_COLORS = getYearsColors();
+        createYearFilters();
+
+        setEvents();
+        checkAllYearsSelectors();
+        initializeMap();
+    });
+}
+
+// Sorted list of the years that have at least one flight
+function getFlightYears(flights) {
+    var years = $.map(flights, function (flight) {
+        return Number(flight.date.split("-")[2]);
+    });
+
+    return Array.from(new Set(years)).sort();
+}
+
+// Adds the year cells above the All / Clear / Animated row
+function createYearFilters() {
+    var $lastRow = $("#checkAll").closest("tr");
+    var $row;
+
+    $.each(YEARS, function (i, year) {
+        if (i % YEARS_PER_ROW === 0) {
+            $row = $("<tr>").insertBefore($lastRow);
+        }
+        $("<td>").attr("id", "checkYear" + year).text(year).appendTo($row);
+    });
 }
 
 
