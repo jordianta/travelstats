@@ -1,22 +1,25 @@
 function initializeAll() {
 
-    var airports = loadAllAirports();
-    var carriers = loadAllCarriers();
-
-    createSelectOptionsForAirports(airports, "origin");
-    createSelectOptionsForAirports(airports, "destination");
-    createSelectOptionsForCarriers(carriers);
-
     $('#addFlightForm').on('submit', function (e) {
         e.preventDefault();
         addFlight();
     });
 
-    $(function () {
-        $("#tabs").tabs();
-    });
 
+    $.when(loadJson("/api/airports"), loadJson("/api/carriers"))
+        .done(function (airportsResponse, carriersResponse) {
+            var airports = airportsResponse[0];
+            var carriers = carriersResponse[0];
 
+            createSelectOptionsForAirports(airports, "origin");
+            createSelectOptionsForAirports(airports, "destination");
+            createSelectOptionsForCarriers(carriers);
+            setFieldHelpers(airports, carriers);
+        });
+}
+
+// Clicking "distance" or "number" fills them in from the selected values
+function setFieldHelpers(airports, carriers) {
     $("#distance").click(function () {
         var origin = $("#origin option:selected").val();
         var destination = $("#destination option:selected").val();
@@ -55,24 +58,6 @@ function initializeAll() {
             }
         });
     });
-}
-
-function loadAllAirports() {
-    return loadAll("/api/airports");
-}
-
-function loadAllCarriers() {
-    return loadAll("/api/carriers");
-}
-
-function loadAll(path) {
-    var serverResponse = $.ajax({
-        dataType: "json",
-        url: path,
-        async: false
-    }).responseText;
-
-    return JSON.parse(serverResponse);
 }
 
 function createSelectOptionsForAirports(airports, selectId) {

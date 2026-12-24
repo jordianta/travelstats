@@ -13,33 +13,18 @@ blockquote:before,blockquote:after,q:before,q:after{content:'';content:none;}
 table{border-collapse:collapse;border-spacing:0;}
 /* start editing from here */
 a{text-decoration:none;}
-.txt-rt{text-align:right;}/* text align right */
-.txt-lt{text-align:left;}/* text align left */
-.txt-center{text-align:center;}/* text align center */
-.float-rt{float:right;}/* float right */
-.float-lt{float:left;}/* float left */
 .clear{clear:both;}/* clear float */
-.pos-relative{position:relative;}/* Position Relative */
-.pos-absolute{position:absolute;}/* Position Absolute */
-.vertical-base{	vertical-align:baseline;}/* vertical align baseline */
-.vertical-top{	vertical-align:top;}/* vertical align top */
-nav.vertical ul li{	display:block;}/* vertical menu */
-nav.horizontal ul li{	display: inline-block;}/* horizontal menu */
 img{max-width:100%;}
 /*end reset*/
 /****-----start-body----****/
 body{
-	background-color:#00246B;
+	background-color:var(--color-primary);
 }
 .main{
 	margin:7em auto 0;
 	width: 30%;
 }
-.user {
-	text-align: right;
-	vertical-align: middle;
-	margin-right: 5.2em;
-}
+
 .login{
 	padding:2em 0;
 }
@@ -107,7 +92,7 @@ input[type="text"]:hover,input[type="Password"]:hover,#active{
 	margin-right: 11px;
 }
 .submit input[type="submit"] {
-	background: #CADCFC;
+	background: var(--color-light);
 	border: none;
 	outline: none;
 	padding: 0.55em 1.3em 0.6em;
@@ -126,11 +111,9 @@ input[type="text"]:hover,input[type="Password"]:hover,#active{
 	font-weight: 600;
 }
 .submit input[type="submit"]:hover{
-	background:#8AB6F9;
+	background:var(--color-accent);
 }
-.forget{
-	float:right;
-}
+
 .forget-pass a {
 	float: right;
 	color:#898888;
@@ -176,9 +159,7 @@ input[type="text"]:hover,input[type="Password"]:hover,#active{
 		width:33%;
 		margin: 7em auto 0;
 	}
-	.user {
-		margin-right: 4.2em;
-	}
+	
 	.inset:before {
 	left: 80%;
 	top: -5.3%;
@@ -197,9 +178,7 @@ input[type="text"]:hover,input[type="Password"]:hover,#active{
 	.main {
 		width:40%;
 	}
-	.user {
-	margin-right: 5.2em;
-	}
+	
 	.inset:before {
 	left: 78.3%;
 	top: -5.4%;
@@ -242,9 +221,7 @@ input[type="text"]:hover,input[type="Password"]:hover,#active{
 		width:80%;
 		margin: 3em auto 0;
 	}
-	.user {
-	margin-right: 4.2em;
-	}
+	
 	.inset:before {
 	left: 74.2%;
 	top: -5.4%;
@@ -259,9 +236,7 @@ input[type="text"]:hover,input[type="Password"]:hover,#active{
 	left: 67%;
 	top: -4.4%;
 	}	
-	.user {
-	margin-right: 4.2em;
-	}
+	
 	.login {
 	padding: 1em 0;
 	}
@@ -308,7 +283,7 @@ input[type="text"]:hover,input[type="Password"]:hover,#active{
 	font-family: Harabara;
 	font-size: 50px;
 	font-weight: bold;
-	color: #8AB6F9;
+	color: var(--color-accent);
 	text-align:center;
 	padding-top: 5%;
 	/*text-transform: uppercase;*/
@@ -319,7 +294,7 @@ input[type="text"]:hover,input[type="Password"]:hover,#active{
 	font-family: Harabara;
 	font-size: 70px;
 	font-weight: bold;
-	color: #CADCFC;
+	color: var(--color-light);
 	/*text-transform: uppercase;*/
 }
 

@@ -1,6 +1,5 @@
 var MAP_CONTAINER = "map-canvas";
 var map;
-var ui;
 var markers = new Array();
 var mapPinIcon = L.icon({
                      iconUrl: 'static/images/mapPinIcon.png',
@@ -11,19 +10,13 @@ var mapPinIconNew = L.icon({
                        iconSize: [25, 25]
                    });
 
-var searchService = null
-
 function initializeAll() {
 	createMap();
-	addPlaces(loadPlaces());
+	refreshPlaces();
 }
 
 // initialize map
 function createMap() {
-
-    //adapt sizes to the screen
-    document.getElementById(MAP_CONTAINER).clientWidth *= 0.95;
-    document.getElementById(MAP_CONTAINER).clientHeight *= 0.95;
 
     map = L.map(MAP_CONTAINER).setView([31.390205, 2.154007], 2.5);
 
@@ -37,25 +30,17 @@ function createMap() {
         results.clearLayers();
         for (var i = data.results.length - 1; i >= 0; i--) {
             var result = data.results[i];
-            console.log(result);
             results.addLayer(createCandidatePlaceMarker(result.latlng.lat, result.latlng.lng, result.text));
         }
     });
-
-    window.addEventListener('resize', function () {
-        map.getViewPort().resize();
-    });
 }
 
-function loadPlaces() {
-
-	var serverResponse = $.ajax({
-						dataType: "json",
-						url: "/api/places",
-						async: false
-					}).responseText;
-
-	return JSON.parse(serverResponse);
+// Replaces the markers on the map with the saved places
+function refreshPlaces() {
+    loadJson("/api/places").done(function (places) {
+        deleteAllPlaces();
+        addPlaces(places);
+    });
 }
 
 function addPlaces(places) {
@@ -82,8 +67,7 @@ function deletePlace(id) {
         type: "DELETE",
         url: "/api/places/" + id,
         success: function(msg){
-            deleteAllPlaces();
-            addPlaces(loadPlaces());
+            refreshPlaces();
         }
     });
 }
@@ -117,8 +101,7 @@ function addPlace(latitude, longitude, name) {
         data: JSON.stringify({ "latitude": latitude, "longitude": longitude, "name": name }),
 	    contentType: "application/json; charset=utf-8",
         success: function(msg){
-            deleteAllPlaces();
-            addPlaces(loadPlaces());
+            refreshPlaces();
         }
     });
 }

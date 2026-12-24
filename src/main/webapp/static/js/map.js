@@ -7,30 +7,8 @@ var BUBBLE_COLOR_DESTINATION = "#CADCFC";//"rgba(184,33,58, 0.75)";//"rgba(255, 
 var BUBBLE_COLOR_POINT = "#00246B";
 var MAXIMUM_NUMBER_OF_ARCHES = 0; // if 0 --> no maximum number of arches
 var FILL_COLOR = "rgb(211, 216, 222)";
-var YEARS = [1996,
-            2000,
-            2005,
-            2006,
-            2007,
-            2008,
-            2009,
-            2010,
-            2011,
-            2012,
-            2013,
-            2014,
-            2015,
-            2016,
-            2017,
-            2018,
-            2019,
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            ]
+var YEARS = []; // filled from the flights
+var YEARS_PER_ROW = 4;
 
 function getColorArray() {
 
@@ -91,7 +69,7 @@ function colorIsTooDarkOrTooLight(r, g, b) {
     return darkness < 90 && darkness < 120;
 }
 
-var YEARS_COLORS = getYearsColors();
+var YEARS_COLORS = [];
 
 function getYearsColors() {
     var colorArray = getColorArray();
@@ -103,12 +81,8 @@ function getYearsColors() {
     return yearsColors;
 }
 
-var mapFills = {};
-var countries = {};
 var currentPointers = [];
-var lastUpdateTimestamp = new Date();
-var flights = loadFlights();
-var currentYear = 0;
+var flights = [];
 var selectedYears = [];
 var tmpArchInsertedTimeOut;
 var currentAnimationSpeed = DEFAULT_ANIMATION_SPEED;
@@ -121,11 +95,38 @@ function initializeAll() {
     mapContainerOriginalWidth = document.getElementById(MAP_CONTAINER).clientWidth;
     mapContainerOriginalHeight = document.getElementById(MAP_CONTAINER).clientHeight;
 
-	setEvents();
-	
-	checkAllYearsSelectors();
-	
-	initializeMap();
+    loadJson("/api/flights").done(function (loadedFlights) {
+        flights = loadedFlights;
+        YEARS = getFlightYears(flights);
+        YEARS_COLORS = getYearsColors();
+        createYearFilters();
+
+        setEvents();
+        checkAllYearsSelectors();
+        initializeMap();
+    });
+}
+
+// Sorted list of the years that have at least one flight
+function getFlightYears(flights) {
+    var years = $.map(flights, function (flight) {
+        return Number(flight.date.split("-")[2]);
+    });
+
+    return Array.from(new Set(years)).sort();
+}
+
+// Adds the year cells above the All / Clear / Animated row
+function createYearFilters() {
+    var $lastRow = $("#checkAll").closest("tr");
+    var $row;
+
+    $.each(YEARS, function (i, year) {
+        if (i % YEARS_PER_ROW === 0) {
+            $row = $("<tr>").insertBefore($lastRow);
+        }
+        $("<td>").attr("id", "checkYear" + year).text(year).appendTo($row);
+    });
 }
 
 
@@ -155,27 +156,13 @@ function initializeMap() {
     archChargeFlights(map);
 }
 
-function getData() {
-
-    var values = {};
-
-    $.each(countries, function (i, country) {
-        var item = { fillKey: country};
-        values[country] = item;
-    });
-    return values;
-}
-
 function getColor(year) {
 	
 	var color = "#000000";
 	
-	console.log(year);
 	
 	$.each(YEARS_COLORS, function(index, element) {
-		console.log(element);
 		if(element.year == year) {
-			console.log("OK " + element.color);
 			color = element.color;			
 		}		
 	});
@@ -250,8 +237,6 @@ function tempArchInsert(map, archsToInsert, archsInserted) {
 
         clearCityLabels();
 
-       /* createCityLabel(map, arch.origin.latitude, arch.origin.longitude, arch.originCity);
-        createCityLabel(map, arch.destination.latitude, arch.destination.longitude, arch.destinationCity);*/
 
         //paint the flight data into the lower panel
 		if(animated) {
@@ -274,7 +259,6 @@ function tempArchInsert(map, archsToInsert, archsInserted) {
             animationSpeed: currentAnimationSpeed
         });
 
-        //setTimeout(function () {createCityLabel(map, arch.destination.latitude, arch.destination.longitude, arch.destinationCity)}}, DEFAULT_ANIMATION_SPEED);
 
         tmpArchInsertedTimeOut = setTimeout(function () {
             tempArchInsert(map, archsToInsert, archsInserted)
@@ -291,34 +275,7 @@ function tempArchInsert(map, archsToInsert, archsInserted) {
 		
 		hideFlightPanel();	
 		
-        /*setTimeout(function () {
-            archReload();
-        }, currentAnimationSpeed);*/
     }
-}
-
-function createCityLabel(map, lat, lng, cityCode) {
-
-    var coords = map.latLngToXY(lat, lng);
-    var x = coords[0];
-    var y = coords[1];
-
-    if ($("#datamaps-hoverover-" + cityCode).length) {
-        return;
-    }
-
-    $("#"+DATA_MAP_CONTAINER).append('<div class="datamaps-hoverover" id="datamaps-hoverover-' + cityCode + '" style="z-index: 10001; position: absolute; display: block; top: ' + y + 'px; left: ' + x + 'px;"><div class="hoverinfoBubble">' + cityCode + '</div></div>')
-
-    /*var width = $("#datamaps-hoverover-" + id)[0].offsetWidth;
-     var height = $("#datamaps-hoverover-" + id)[0].offsetHeight;
-
-     var leftValue = $("#datamaps-hoverover-" + id).position().left;
-     var topValue = $("#datamaps-hoverover-" + id).position().top;
-
-     leftValue = leftValue - width / 2 + 10;
-     topValue = topValue - height / 2 + 10;
-
-     $("#datamaps-hoverover-" + id).css({ top: topValue + 'px', left: leftValue + 'px'});*/
 }
 
 function clearCityLabels() {
@@ -354,26 +311,6 @@ function createBubbles(map, latOrigin, lngOrigin, latDestination, lngDestination
     );
 }
 
-function paintCurrentDate (){
-    var DATE_CONTAINER = "depDateFlightInfoPanel";
-    var currentDate = new Date();
-    var day = ('0' + currentDate.getDate()).slice(-2);
-    var month = ('0' + (currentDate.getMonth() + 1)).slice(-2);
-    var year = currentDate.getFullYear();
-    document.getElementById(DATE_CONTAINER).innerHTML = day+"/"+month+"/"+year;
-}
-
-function loadFlights() {
-	
-	var serverResponse = $.ajax({
-						dataType: "json",
-						url: "/api/flights",
-						async: false
-					}).responseText;
-	
-	return JSON.parse(serverResponse);
-}
-
 function setEvents() {
 	 
 	$("[id^=checkYear]").click(function() {
@@ -402,7 +339,6 @@ function setEvents() {
 					$(this).css("visibility", "hidden");
 				});
 			}			
-			console.log("remove " + year); 
 		} else {
 			$(this).css('background-color', getColor(year));
 			selectedYears.push(year);
@@ -414,7 +350,6 @@ function setEvents() {
 					$(this).css("visibility", "visible");
 				});
 			}
-			console.log("push " + year); 
 		}
 	});	
 	
@@ -478,20 +413,6 @@ function showAllArchs() {
 function hideAllArchs() {
 	$("[id^=datamaps-arc-]").each(function() {
 		$(this).css("visibility", "hidden");
-	});
-}
-
-function fillSelectedYears() {
-	
-	selectedYears = [];
-
-	$("[id^=checkYear]").each(function() {
-
-		var id = $(this).attr('id');
-
-		var year = id.substring(id.indexOf("checkYear") + 9);
-		
-		selectedYears.push(year);
 	});
 }
 

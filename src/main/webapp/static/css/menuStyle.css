@@ -1,16 +1,7 @@
-/* Initial body
-body {
-  left: 0;
-  margin: 0;
-  overflow: hidden;
-  position: relative;
-} */
-
 /* Initial menu */
 
-
 .menu {
-  background: #00246B repeat left top;
+  background: var(--color-primary) repeat left top;
   left: -200px;
   /* start off behind the scenes */
 
@@ -38,7 +29,7 @@ body {
 }
 
 .menu a {
-  color: #CADCFC;
+  color: var(--color-light);
   font-size: 15px;
   text-decoration: none;
   text-transform: uppercase;
@@ -48,13 +39,13 @@ body {
   cursor: pointer;
   padding-left: 10px;
   padding-top: 10px;
-  color: #CADCFC;
+  color: var(--color-light);
   font-weight:bold;
 }
 
 .icon-close a {
   cursor : pointer;
-  color: #CADCFC;
+  color: var(--color-light);
   font-family: 'Open Sans', sans-serif;
   line-height: 45px;
   padding-bottom: 3px;
@@ -63,14 +54,13 @@ body {
 }
 
 .icon-menu {
-  color: #00246B;
+  color: var(--color-primary);
   cursor: pointer;
   font-family: 'Open Sans', sans-serif;
   font-size: 16px;
   font-weight: bold;
   padding-bottom: 25px;
   padding-left: 15px;
-  /*padding-top: 25px;*/
   text-decoration: none;
   text-transform: uppercase;
 }
@@ -82,10 +72,3 @@ color:#fff;
 }
 
 .icon-menu i { margin-right: 5px; }
-
-/*p {
-  color: #afdefa;
-  font-size: 15px;
-  text-decoration: none;
-  text-transform: uppercase;
-}*/
