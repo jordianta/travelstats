@@ -106,7 +106,7 @@ function getYearsColors() {
 }
 
 var currentPointers = [];
-var flights = loadFlights();
+var flights = [];
 var selectedYears = [];
 var tmpArchInsertedTimeOut;
 var currentAnimationSpeed = DEFAULT_ANIMATION_SPEED;
@@ -115,6 +115,8 @@ var mapContainerOriginalWidth;
 var mapContainerOriginalHeight;
 
 function initializeAll() {
+
+    flights = loadJson("/api/flights");
 
     mapContainerOriginalWidth = document.getElementById(MAP_CONTAINER).clientWidth;
     mapContainerOriginalHeight = document.getElementById(MAP_CONTAINER).clientHeight;
@@ -306,17 +308,6 @@ function createBubbles(map, latOrigin, lngOrigin, latDestination, lngDestination
             highlightOnHover: false
         }
     );
-}
-
-function loadFlights() {
-	
-	var serverResponse = $.ajax({
-						dataType: "json",
-						url: "/api/flights",
-						async: false
-					}).responseText;
-	
-	return JSON.parse(serverResponse);
 }
 
 function setEvents() {

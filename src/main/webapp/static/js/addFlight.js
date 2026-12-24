@@ -1,7 +1,7 @@
 function initializeAll() {
 
-    var airports = loadAllAirports();
-    var carriers = loadAllCarriers();
+    var airports = loadJson("/api/airports");
+    var carriers = loadJson("/api/carriers");
 
     createSelectOptionsForAirports(airports, "origin");
     createSelectOptionsForAirports(airports, "destination");
@@ -51,24 +51,6 @@ function initializeAll() {
             }
         });
     });
-}
-
-function loadAllAirports() {
-    return loadAll("/api/airports");
-}
-
-function loadAllCarriers() {
-    return loadAll("/api/carriers");
-}
-
-function loadAll(path) {
-    var serverResponse = $.ajax({
-        dataType: "json",
-        url: path,
-        async: false
-    }).responseText;
-
-    return JSON.parse(serverResponse);
 }
 
 function createSelectOptionsForAirports(airports, selectId) {

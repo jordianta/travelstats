@@ -36,14 +36,7 @@ function createMap() {
 }
 
 function loadPlaces() {
-
-	var serverResponse = $.ajax({
-						dataType: "json",
-						url: "/api/places",
-						async: false
-					}).responseText;
-
-	return JSON.parse(serverResponse);
+    return loadJson("/api/places");
 }
 
 function addPlaces(places) {

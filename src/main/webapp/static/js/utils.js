@@ -5,3 +5,13 @@ function numberWithThousandSeparator(x) {
 function logout() {
 	$("#logoutForm").submit();
 }
+
+function loadJson(url) {
+    var response = $.ajax({
+        dataType: "json",
+        url: url,
+        async: false
+    }).responseText;
+
+    return JSON.parse(response);
+}
