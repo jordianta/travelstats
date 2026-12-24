@@ -58,7 +58,7 @@
 #tabs {
 	position:relative;
 	margin:1%;
-	top: 30px;
+	top: 0;
 }
 
 .allFlightsColumnLeft, .airportsSummaryColumnLeft {
