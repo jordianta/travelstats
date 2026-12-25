@@ -20,77 +20,108 @@
 	font-size: 13px;
 }
 
-/* Taules: resum per any, tots els vols i aeroports */
-#flightsSummaryDiv, #allFlightsDiv, #airportsSummaryDiv {
-    width: 75%;
-    height: 100%;
-    top: 50%;
-    overflow: hidden;
-    padding-right: 5%;
-    padding-left: 5%;
+/* Page width shared by the summary cards and the tabs */
+.stat-cards, #tabs {
+    width: calc(100% - 2 * var(--space-md));
+    box-sizing: border-box;
+    max-width: 1100px;
+    margin: var(--space-md) auto;
 }
 
-#flightsSummaryDiv, #allFlightsDiv, #airportsSummaryDiv,
-#flightsSummary, #allFlights, #airportsSummary {
-    font-family: var(--font-base);
-    font-size: 11px;
-    font-weight: bold;
+.stat-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--space-md);
+    padding: 0;
+}
+
+.stat-card, .chart-card {
+    min-width: 0;
+    padding: var(--space-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.stat-card span {
+    display: block;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.stat-card strong {
+    color: var(--color-navy);
+    font-size: 28px;
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+}
+
+/* The tabs add padding after the charts are drawn, so let them shrink to fit */
+.chart-card canvas {
+    max-width: 100%;
+    height: auto !important;
+}
+
+.chart-card h2 {
+    margin: 0 0 var(--space-sm);
+    color: var(--color-navy);
+    font-size: 15px;
+}
+
+/* Tables: summary by year, all flights and airports */
+.table-card {
+    overflow-x: auto;
 }
 
 #flightsSummary, #allFlights, #airportsSummary {
-    width: 100%;
+    width: 100% !important;
+    font-size: 13px;
 }
 
 #flightsSummary th, #allFlights th, #airportsSummary th {
-    color: var(--color-primary);
-    font-size: 13px;
-    font-weight: bold;
-}
-
-#yearFlightsChart, #yearDistanceChart, #yearAverageChart, #carrierFlightsChart, #carrierDistanceChart, #carrierAverageChart, #yearTimeChart, #yearTimeAverageChart, #timeCarrierChart, #timeCarrierAverageChart {
-    width: 75%;
-	height:100%;
-	padding-right: 2%;
-	padding-left: 2%;
-	border-color: var(--color-border);
-}
-
-#tabs {
-	position:relative;
-	margin:1%;
-	top: 0;
+    color: var(--color-navy);
+    font-weight: 600;
 }
 
 .allFlightsColumnLeft, .airportsSummaryColumnLeft {
-	text-align: left;
+    text-align: left;
 }
 
 .allFlightsColumnRight, .airportsSummaryColumnRight {
-	text-align: right;
+    white-space: nowrap;
+    text-align: right;
 }
 
-.ui-state-hover a,
-.ui-state-hover a:hover,
-.ui-state-hover a:link,
-.ui-state-hover a:visited,
-.ui-state-focus a,
-.ui-state-focus a:hover,
-.ui-state-focus a:link,
-.ui-state-focus a:visited {
-    background: var(--color-light);
-	color: var(--color-primary) !important;
-}
-.ui-widget-header {
-    background: var(--color-surface) !important;
-    border: 0px !important;
+/* jQuery UI tabs */
+#tabs.ui-widget-content {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
 }
 
-.ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited {
-	background-color: var(--color-surface);
-    color: var(--color-primary) !important;
+#tabs .ui-widget-header {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-border);
 }
 
-.ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited, .ui-state-active a:hover{
-    background-color: var(--color-primary) !important;
-    color: var(--color-surface) !important;
+#tabs .ui-tabs-nav li {
+    background: transparent;
+    border: 0;
+}
+
+#tabs .ui-tabs-nav li a {
+    border-radius: var(--radius-sm);
+    color: var(--color-muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#tabs .ui-tabs-nav li.ui-state-active a {
+    background: var(--color-primary);
+    color: var(--color-surface);
 }

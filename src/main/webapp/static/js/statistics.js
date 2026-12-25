@@ -12,6 +12,7 @@ function initializeAll() {
         flightsStatsByYear = yearResponse[0];
         flightsStatsByCarrier = carrierResponse[0];
 
+        createSummaryCards(airportsResponse[0]);
         createAverageData();
         createFlightStatsTable();
         createYearCharts();
@@ -21,6 +22,21 @@ function initializeAll() {
 
         $("#tabs").tabs();
     });
+}
+
+function createSummaryCards(airportsStats) {
+    $("#totalFlights").text(numberWithThousandSeparator(sum(yearValues("flights"))));
+    $("#totalDistance").text(numberWithThousandSeparator(sum(yearValues("distance"))));
+    $("#totalHours").text(numberWithThousandSeparator(Math.round(sum(yearValues("time")))));
+    $("#totalAirports").text(airportsStats.length);
+}
+
+// Makes the canvas as wide as its card. Must run before the tabs hide the content.
+function getChartContext(canvasId) {
+    var canvas = $("#" + canvasId).get(0);
+    canvas.width = $(canvas).parent().width();
+    canvas.height = 420;
+    return canvas.getContext("2d");
 }
 
 function createAverageData() {
@@ -284,7 +300,7 @@ function createLineChart(dataValues, labelsValues, labelName, canvasID) {
 			}]
 	};
 		
-	var ctx = $("#" + canvasID).get(0).getContext("2d");
+	var ctx = getChartContext(canvasID);
 	
 	var myLineChart = new Chart(ctx).Line(data, lineOptions);	
 }
@@ -299,12 +315,12 @@ function createBarChart(dataValues, labelsValues, labelName, canvasID) {
 				fillColor: "#DBEAFE",
 				strokeColor: "#2563EB",
 				highlightFill: "#F59E0B",
-				highlightStroke: "00246B",
+				highlightStroke: "#0B2E59",
 				data: dataValues
 			}]
 	};
 		
-	var ctx = $("#" + canvasID).get(0).getContext("2d");
+	var ctx = getChartContext(canvasID);
 	
 	var myBarChart = new Chart(ctx).Bar(data, barOptions);	
 }
