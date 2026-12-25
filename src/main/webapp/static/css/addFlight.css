@@ -1,73 +1,103 @@
-
-#addFlight {
-	position:relative;
-	margin:5%;
-	font-family: var(--font-base);
+.addFlight {
+    box-sizing: border-box;
+    max-width: 640px;
+    margin: 32px auto;
+    padding: 32px;
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
 }
 
-#addFlight h1{
-	color: var(--color-primary);
+#addFlight h1 {
+    margin: 0 0 24px;
+    padding: 0;
+    color: var(--color-navy);
+    font-size: 24px;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  -webkit-box-sizing: border-box;
-  -moz-box-sizing: border-box;
-  -webkit-font-smoothing: antialiased;
-  -moz-font-smoothing: antialiased;
-  -o-font-smoothing: antialiased;
-  font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+#addFlightForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
 }
 
-body {
-  font-family: var(--font-base);
-  font-weight: 400;
-  font-size: 12px;
-  line-height: 30px;
-  color: var(--color-muted);
-  background: var(--color-surface);
+.field.wide {
+    grid-column: 1 / -1;
 }
 
-fieldset {
-  border: medium none !important;
-  margin: 0 0 10px;
-  min-width: 100%;
-  padding: 0;
-  width: 100%;
+.field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
 }
 
+#addFlightForm .field input:not([type="submit"]) {
+    box-sizing: border-box;
+    width: 100%;
+    height: 40px;
+    margin: 0;
+    padding: 0 12px;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 400;
+}
+
+#addFlightForm .field input:focus {
+    border-color: var(--color-primary);
+    outline: 2px solid var(--color-light);
+}
+
+/* jQuery UI combobox used for airports and carriers */
 .custom-combobox {
     position: relative;
-    display: inline-block;
- }
+    display: block;
+}
+
+#addFlightForm .custom-combobox input.custom-combobox-input {
+    padding-right: 44px;
+}
+
 .custom-combobox-toggle {
     position: absolute;
     top: 0;
-    bottom: 0;
-    margin-left: -1px;
-    padding: 0;
-    height: 2.075em;
-    margin-top: 1px
-}
-.custom-combobox-input {
-    margin: 0;
-    padding: 5px 10px;
-    font-size: 1.1em;
-    width: 300px;
-    color: var(--color-primary);
-    font-weight: bold;
+    right: 0;
+    width: 36px;
+    height: 40px;
 }
 
-.addFlight form p label  {
-    display:block;
-    float:left;
-    width:150px;
-    font-family: var(--font-base);
-    font-weight: 400;
-    font-size: 14px;
-    color: var(--color-muted);
+.ui-autocomplete {
+    max-height: 240px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
 
+#addFlightForm input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    color: var(--color-surface);
+    background: var(--color-primary);
+    border: 0;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#addFlightForm input[type="submit"]:hover {
+    background: var(--color-navy);
+}
+
+@media (max-width: 520px) {
+    .addFlight {
+        margin: 0;
+        padding: var(--space-md);
+    }
+
+    .field {
+        grid-column: 1 / -1;
+    }
 }
