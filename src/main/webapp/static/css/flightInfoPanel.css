@@ -53,3 +53,21 @@
     margin: 0 var(--space-sm);
     background: var(--color-border);
 }
+
+@media (max-width: 600px) {
+    #map-footer {
+        bottom: 76px;
+    }
+
+    #flightImageContainer img {
+        max-width: 90%;
+    }
+
+    .flightInfoPanel .panel {
+        padding: var(--space-sm) 12px;
+    }
+
+    .flightInfoPanel .separator {
+        display: none;
+    }
+}

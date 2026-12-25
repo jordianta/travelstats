@@ -64,3 +64,31 @@ color:#fff;
   padding-left: 25px;
   padding-top: 25px;
 }
+
+/* On phones show only the icons; the text stays available to screen readers */
+@media (max-width: 600px) {
+    .topbar {
+        gap: var(--space-sm);
+        padding: 0 var(--space-sm);
+    }
+
+    .topbar .brand {
+        display: none;
+    }
+
+    .topbar ul {
+        justify-content: space-around;
+    }
+
+    .topbar .logout {
+        margin-left: 0;
+    }
+
+    .topbar a {
+        font-size: 0;
+    }
+
+    .topbar a .fa {
+        font-size: 20px;
+    }
+}

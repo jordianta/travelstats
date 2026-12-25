@@ -65,3 +65,26 @@
         max-height: calc(100% - 130px);
     }
 }
+
+/* On phones the year filters are a single row that scrolls sideways */
+@media (max-width: 600px) {
+    #filterPanel {
+        left: var(--space-sm);
+        right: var(--space-sm);
+        bottom: var(--space-sm);
+        display: flex;
+        gap: var(--space-sm);
+        overflow-x: auto;
+    }
+
+    #yearFilters {
+        display: flex;
+    }
+
+    .filter-actions {
+        order: -1;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+}

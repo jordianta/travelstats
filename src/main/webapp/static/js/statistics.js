@@ -35,7 +35,7 @@ function createSummaryCards(airportsStats) {
 function getChartContext(canvasId) {
     var canvas = $("#" + canvasId).get(0);
     canvas.width = $(canvas).parent().width();
-    canvas.height = 420;
+    canvas.height = Math.max(260, Math.min(420, Math.round(canvas.width * 0.7)));
     return canvas.getContext("2d");
 }
 
