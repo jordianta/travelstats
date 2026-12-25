@@ -1,314 +1,100 @@
-/*--
-Author: W3layouts
-Author URL: http://w3layouts.com
-License: Creative Commons Attribution 3.0 Unported
-License URL: http://creativecommons.org/licenses/by/3.0/
---*/
-/* reset */
-html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,dl,dt,dd,ol,nav ul,nav li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td,article,aside,canvas,details,embed,figure,figcaption,footer,header,hgroup,menu,nav,output,ruby,section,summary,time,mark,audio,video{margin:0;padding:0;border:0;font-size:100%;font:inherit;vertical-align:baseline;}
-article, aside, details, figcaption, figure,footer, header, hgroup, menu, nav, section {display: block;}
-ol,ul{list-style:none;margin:0px;padding:0px;}
-blockquote,q{quotes:none;}
-blockquote:before,blockquote:after,q:before,q:after{content:'';content:none;}
-table{border-collapse:collapse;border-spacing:0;}
-/* start editing from here */
-a{text-decoration:none;}
-.clear{clear:both;}/* clear float */
-img{max-width:100%;}
-/*end reset*/
-/****-----start-body----****/
-body{
-	background-color:var(--color-primary);
-}
-.main{
-	margin:7em auto 0;
-	width: 30%;
+/* genericStyle.css fixes the page height for the app screens; the login must be able to scroll */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    gap: var(--space-md);
+    overflow: auto;
+    background-color: var(--color-navy);
 }
 
-.login{
-	padding:2em 0;
-}
-.inset {
-	position:relative;
-	background: #fff;
-	padding: 2em 2em;
-	border-radius: 0.3em;
-	-webkit-border-radius: 0.3em;
-	-o-border-radius: 0.3em;
-	-moz-border-radius: 0.3em;
-}
-.inset:before{
-	content: '';
-	width: 0;
-	height: 0;
-	border: 20px solid #FFF;
-	border-top: 0 solid rgba(0, 0, 0, 0)!important;
-	border-right: 13px solid rgba(0, 0, 0, 0)!important;
-	border-left: 13px solid rgba(0, 0, 0, 0);
-	left: 77.1%;
-	top: -5.3%;
-	position: absolute;
-}
-form span {
-	display: block;
-	font-size: 1em;
-	color: #787878;
-	padding-bottom: 5px;
-	font-weight: 600;
-	font-family: 'Open Sans', sans-serif;
-}
-input[type="text"],input[type="Password"] {
-	padding: 9px;
-	width: 90%;
-	font-size: 1.1em;
-	margin: 18px 0px;
-	border: 2px solid#EAEEF1;
-	color: #666666;
-	background:#EAEEF1;
-	font-family: 'Open Sans', sans-serif;
-	font-weight:600;
-	margin-left: 5px;
-	outline:none;
-	-webkit-transition: all 0.3s ease-out;
-	-moz-transition: all 0.3s ease-out;
-	-ms-transition: all 0.3s ease-out;
-	-o-transition: all 0.3s ease-out;
-	transition: all 0.3s ease-out;
-}
-input[type="text"]:hover,input[type="Password"]:hover,#active{
-	background:#fff;
-	border:2px solid #609EC3;
-	outline:none;
-}
-.sign {
-	padding: 10px 0;
-}
-.forget-pass {
-	float: right;
-}
-.submit {
-	padding: 2px 2px;
-	float:left;
-	margin-right: 11px;
-}
-.submit input[type="submit"] {
-	background: var(--color-light);
-	border: none;
-	outline: none;
-	padding: 0.55em 1.3em 0.6em;
-	cursor: pointer;
-	font-family: 'Open Sans', sans-serif;
-	color: #FFF;
-	font-size: 0.9em;
-	border-radius: 1.3em;
-	-webkit-border-radius: 1.3em;
-	-moz-border-radius: 1.3em;
-	-o-border-radius: 1.3em;
-	transition: 0.5s all;
-	-webkit-transition: 0.5s all;
-	-moz-transition: 0.5s all;
-	-o-transition: 0.5s all;
-	font-weight: 600;
-}
-.submit input[type="submit"]:hover{
-	background:var(--color-accent);
+.login-card {
+    box-sizing: border-box;
+    width: min(360px, 92%);
+    padding: 32px;
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
 }
 
-.forget-pass a {
-	float: right;
-	color:#898888;
-	font-size: 0.95em;
-	margin-top: 13px;
-	transition: 0.5s all;
-	-webkit-transition: 0.5s all;
-	-moz-transition: 0.5s all;
-	-o-transition: 0.5s all;
-	font-weight: 600;
-	font-family: 'Open Sans', sans-serif;
-}
-.forget-pass a:hover {
-	text-decoration: underline;
-}
-.copy-right {
-	text-align: center;
-	width: 97%;
-	margin: 2em auto 0;
-}
-.copy-right p {
-	color: #1567A5;
-	font-size: 1em;
-	font-family: 'Open Sans', sans-serif;
-}
-.copy-right p a {
-	font-family: 'Open Sans', sans-serif;
-	font-size: 1em;
-	font-weight: 600;
-	color: #FFF;
-	-webkit-transition: all 0.3s ease-out;
-	-moz-transition: all 0.3s ease-out;
-	-ms-transition: all 0.3s ease-out;
-	-o-transition: all 0.3s ease-out;
-	transition: all 0.3s ease-out;
-}
-.copy-right p a:hover {
-	color:#fff;
-}
-/*----start-responsive design-----*/
-@media (max-width:1440px){
-	.main {
-		width:33%;
-		margin: 7em auto 0;
-	}
-	
-	.inset:before {
-	left: 80%;
-	top: -5.3%;
-	}
-}
-@media (max-width:1366px){
-	.main {
-		width:36%;
-	}
-	.inset:before {
-		left: 80%;
-		top: -5%;
-	}
-}
-@media (max-width:1280px){
-	.main {
-		width:40%;
-	}
-	
-	.inset:before {
-	left: 78.3%;
-	top: -5.4%;
-	}
-	input[type="text"], input[type="Password"] {
-	padding: 9px;
-	width: 93%;
-	}
-}
-@media (max-width:1024px){
-	.main {
-		width:48%;
-		margin: 8em auto 0;
-	}
-	.inset:before {
-		left: 77.2%;
-		top: -5.4%;
-	}
-}
-@media (max-width:768px){
-	.main {
-		width:59%;
-	}
-	.inset:before {
-	left: 75.3%;
-	top: -5.4%;
-	}
-}
-@media (max-width:640px){
-	.main {
-		width:67%;
-	}
-	.inset:before {
-	left: 74.2%;
-	top: -5.4%;
-	}
-}
-@media (max-width:480px){
-	.main {
-		width:80%;
-		margin: 3em auto 0;
-	}
-	
-	.inset:before {
-	left: 74.2%;
-	top: -5.4%;
-	}
-}
-@media (max-width:320px){
-	.main {
-		width: 97%;
-		margin: 2em auto 0;
-	}
-	.inset:before {
-	left: 67%;
-	top: -4.4%;
-	}	
-	
-	.login {
-	padding: 1em 0;
-	}
-	.submit{
-	padding: 2px ;
-	text-align: center;
-	float:none;
-	}
-	.forget-pass {
-	float:none;
-	text-align:center;
-	margin-top: 15px
-	}
-	.forget-pass a {
-	float:none;
-	}
-	input[type="text"], input[type="Password"] {
-	padding: 6px;
-	margin: 9px 0px;
-	}
-	
+.login-card h1 {
+    margin: 0;
+    color: var(--color-navy);
+    font-size: 28px;
+    text-align: center;
 }
 
-.trebolLogo {
-	width:100px;
-	height:100px;
-	position:relative;
-	right: 15%;
+.subtitle {
+    margin: var(--space-sm) 0 24px;
+    color: var(--color-muted);
+    font-size: 14px;
+    text-align: center;
 }
 
-#trebolLogoDiv {
-
-	right: 10%;
-	position:absolute;
-	font-family: Monospace;
-	font-size: 14px;
-	font-weight: bold;
-	font-style: italic;
-	color: white;
+.login-card label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
 }
 
-.welcomeMessage {
-
-	font-family: Harabara;
-	font-size: 50px;
-	font-weight: bold;
-	color: var(--color-accent);
-	text-align:center;
-	padding-top: 5%;
-	/*text-transform: uppercase;*/
+.login-card input {
+    box-sizing: border-box;
+    width: 100%;
+    margin-bottom: var(--space-md);
+    padding: 10px 12px;
+    font-size: 15px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
 }
 
-.appName {
+.login-card input:focus {
+    border-color: var(--color-primary);
+    outline: 2px solid var(--color-light);
+}
 
-	font-family: Harabara;
-	font-size: 70px;
-	font-weight: bold;
-	color: var(--color-light);
-	/*text-transform: uppercase;*/
+.login-card button {
+    width: 100%;
+    margin-top: var(--space-sm);
+    padding: 11px;
+    color: var(--color-surface);
+    background: var(--color-primary);
+    border: 0;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-card button:hover {
+    background: var(--color-navy);
+}
+
+.message {
+    margin-bottom: var(--space-md);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
 }
 
 .login-error {
-    font-family: 'Open Sans', sans-serif;
-    font-size: 20px;
-    font-weight: bold;
-    color: rgb(252, 3, 5);
-    text-align: center;
+    color: var(--color-danger);
 }
-.logout-success{
-    font-family: 'Open Sans', sans-serif;
-    font-size: 20px;
-    font-weight: bold;
-    color: rgb(37, 130, 8);
-    text-align: center;
+
+.logout-success {
+    color: var(--color-success);
+}
+
+.powered-by {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-light);
+    font-size: 13px;
+}
+
+.powered-by img {
+    width: 56px;
+    height: 56px;
 }

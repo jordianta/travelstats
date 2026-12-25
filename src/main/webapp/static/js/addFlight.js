@@ -219,7 +219,9 @@ function setAutocompleteCapabilities(selectId) {
 
 
 function addFlight() {
+    // The date input gives yyyy-mm-dd, but the server expects dd-mm-yyyy
     var formData = $("#addFlightForm").serializeJSON()
+        .replace(/"date":"(\d{4})-(\d{2})-(\d{2})"/, '"date":"$3-$2-$1"');
 
     $.ajax({
         type: "POST",

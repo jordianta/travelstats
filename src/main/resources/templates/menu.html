@@ -5,21 +5,16 @@
 <body>
 
 <div th:fragment="left-menu">
-	<div class="menu">
-		<!-- Menu icon -->
-		<div class="icon-close"> <i class="fa fa-close"></i> <a>CLOSE</a></div>
-		<!-- Menu -->
+	<nav class="topbar">
+		<span class="brand"><i class="fa fa-plane"></i> Travel Stats</span>
 		<ul>
-			<li><a href="flightsMap">Flights Map</a></li>
-			<li><a href="placesMap">Places Map</a></li>
-			<li><a href="statistics">Statistics</a></li>
-			<li><a href="addFlight">Add a flight</a></li>
-			<li><a href="#">Guinness Wall</a></li>
-			<li><a href="#">Account</a></li>
-			<li><a href="#">Admin</a></li>
-			<li class="logout"><a href="javascript:logout()">Logout</a></li>
+			<li><a href="flightsMap"><i class="fa fa-globe"></i> Flights Map</a></li>
+			<li><a href="placesMap"><i class="fa fa-map-marker"></i> Places Map</a></li>
+			<li><a href="statistics"><i class="fa fa-bar-chart"></i> Statistics</a></li>
+			<li><a href="addFlight"><i class="fa fa-plus-circle"></i> Add a flight</a></li>
+			<li class="logout"><a href="javascript:logout()"><i class="fa fa-sign-out"></i> Logout</a></li>
 		</ul>
-	</div>
+	</nav>
 	<form th:action="@{/logout}" method="post" style="display:none" id="logoutForm">
 	</form>
 </div>

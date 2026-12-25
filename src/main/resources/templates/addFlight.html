@@ -2,6 +2,8 @@
 <html>
 <head>
     <title>Add a new flight</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <link rel="stylesheet" type="text/css" href="static/css/genericStyle.css">
     <link rel="stylesheet" type="text/css" href="static/js/jquery-ui-1.11.4.custom/jquery-ui.css">
     <link rel="stylesheet" type="text/css" href="static/css/menuStyle.css">
@@ -22,9 +24,6 @@
 </head>
 
 <body>
-<div id="header">
-    <div class="icon-menu"><i class="fa fa-bars"></i> Menu</div>
-</div>
 
 <div id="padre">
 
@@ -33,17 +32,17 @@
     <div id="main">
 
         <div id="addFlight" class="addFlight">
-            <h1>Add a new flight </h1>
-                <form id="addFlightForm">
-                    <p><label>Origin:</label><select id="origin" name="origin[id]"></select></p>
-                    <p><label>Destination:</label><select id="destination" name="destination[id]"></select></p>
-                    <p><label>Carrier:</label> <select id="carrier" name="carrier[id]"></select></p>
-                    <p><label>Distance:</label> <input type="text" id="distance" name="distance" class="custom-combobox-input"/></p>
-                    <p><label>Duration&nbsp;(03:02:00):</label> <input type="text" id="duration" name="duration" class="custom-combobox-input"/></p>
-                    <p><label>Date&nbsp;(15-08-1996):</label> <input type="text" id="date" name="date" class="custom-combobox-input" width="500"/></p>
-                    <p><label>Number:</label> <input type="text" id="number" name="number" class="custom-combobox-input" width="500"/></p>
-                    <p><input type="submit" value="Add Flight" name="Add Flight"/></p>
-                </form>
+            <h1>Add a new flight</h1>
+            <form id="addFlightForm">
+                <div class="field wide"><label for="origin">Origin</label><select id="origin" name="origin[id]"></select></div>
+                <div class="field wide"><label for="destination">Destination</label><select id="destination" name="destination[id]"></select></div>
+                <div class="field wide"><label for="carrier">Carrier</label><select id="carrier" name="carrier[id]"></select></div>
+                <div class="field"><label for="date">Date</label><input type="date" id="date" name="date" required/></div>
+                <div class="field"><label for="number">Flight number</label><input type="text" id="number" name="number" placeholder="Click to add the carrier code"/></div>
+                <div class="field"><label for="distance">Distance (km)</label><input type="text" id="distance" name="distance" inputmode="numeric" placeholder="Click to calculate"/></div>
+                <div class="field"><label for="duration">Duration</label><input type="text" id="duration" name="duration" placeholder="hh:mm:ss"/></div>
+                <div class="field wide actions"><input type="submit" value="Add flight"/></div>
+            </form>
         </div>
     </div>
 </div>

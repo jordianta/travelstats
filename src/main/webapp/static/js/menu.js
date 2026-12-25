@@ -1,44 +1,11 @@
-var main = function() {
- 
- /* Push the body and the nav over by 285px over */
-  
-$('.icon-menu').click(function() {
-  
-  $('.menu').animate({
-     
- left: "0px"
-   
- }, 200);
+// Highlight the link of the current page in the top bar
+$(document).ready(function () {
+    var page = window.location.pathname.split('/').pop();
 
-    
-$('body').animate({
-      
-left: "200px"
-  
-  }, 200);
- 
- });
+    // The root and /home also show the flights map
+    if (page === '' || page === 'home') {
+        page = 'flightsMap';
+    }
 
-  
-/* Then push them back */
-  
-$('.icon-close').click(function() {
-   
- $('.menu').animate({
-    
-  left: "-200px"
-   
- }, 200);
-
-    
-$('body').animate({
-    
-  left: "0px"
-  
-  }, 200);
-  
+    $('.topbar a[href="' + page + '"]').addClass('active').attr('aria-current', 'page');
 });
-
-};
-
-$(document).ready(main);

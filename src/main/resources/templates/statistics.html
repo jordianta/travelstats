@@ -2,6 +2,8 @@
 <html>
   <head>
 	<title>Statistics</title>
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1"/>
     <link rel="stylesheet" type="text/css" href="static/css/genericStyle.css">
     <link rel="stylesheet" type="text/css" href="static/css/styleChartStats.css">
 	<link rel="stylesheet" type="text/css" href="static/js/jquery-ui-1.11.4.custom/jquery-ui.css">
@@ -22,35 +24,30 @@
   </head>  
   
 <body>
-<div id="header"> 
-	<div class="icon-menu"> <i class="fa fa-bars"></i> Menu </div>
-</div>
 
 <div id="padre">
 
 	<div th:insert="~{menu::left-menu}"></div>
 
-	<div id="main">
+    <div id="main">
+        <div class="stat-cards">
+            <div class="stat-card"><span>Flights</span><strong id="totalFlights">-</strong></div>
+            <div class="stat-card"><span>Kilometres</span><strong id="totalDistance">-</strong></div>
+            <div class="stat-card"><span>Hours flying</span><strong id="totalHours">-</strong></div>
+            <div class="stat-card"><span>Airports</span><strong id="totalAirports">-</strong></div>
+        </div>
 
-		<div id="tabs">
-			<ul>
-				<li><a href="#tabs-1">Flights Summary</a></li>
-				<li><a href="#tabs-2">Flights/Year</a></li>
-				<li><a href="#tabs-3">Distance/Year</a></li>
-				<li><a href="#tabs-4">Avg Dist/Year</a></li>
-				<li><a href="#tabs-5">Flights/Carrier</a></li>
-				<li><a href="#tabs-6">Distance/Carrier</a></li>
-				<li><a href="#tabs-7">Avg Dist/Carrier</a></li>
-				<li><a href="#tabs-8">Time/Year</a></li>
-				<li><a href="#tabs-9">Avg Time/Year</a></li>
-				<li><a href="#tabs-10">Time/Carrier</a></li>
-				<li><a href="#tabs-11">Avg Time/Carrier</a></li>
-				<li><a href="#tabs-12">All Flights</a></li>
-				<li><a href="#tabs-13">Airports Summary</a></li>
-			</ul>
-			<div id="tabs-1">
-				<div id="flightsSummaryDiv">
-					<table id="flightsSummary" class="display">
+        <div id="tabs">
+            <ul>
+                <li><a href="#tabs-1">Summary</a></li>
+                <li><a href="#tabs-2">By year</a></li>
+                <li><a href="#tabs-3">By carrier</a></li>
+                <li><a href="#tabs-4">Flights</a></li>
+                <li><a href="#tabs-5">Airports</a></li>
+            </ul>
+            <div id="tabs-1">
+                <div id="flightsSummaryDiv" class="table-card">
+<table id="flightsSummary" class="display">
 						<thead>
 							<tr>
 								<th>Year</th>
@@ -61,62 +58,30 @@
 								<th>Average Time</th>
 							</tr>
 						</thead>
-					</table>	
-				</div>
-			</div>
-			<div id="tabs-2">
-				<div class="flightsCharts">
-					<canvas id="yearFlightsChart"> </canvas>
-				</div>
-			</div>
-			<div id="tabs-3">
-				<div class="flightsCharts">
-					<canvas id="yearDistanceChart"> </canvas>
-				</div>
-			</div>
-			<div id="tabs-4">
-				<div class="flightsCharts">
-					<canvas id="yearAverageChart"> </canvas>
-				</div>
-			</div>
-			<div id="tabs-5">
-				<div class="flightsCharts">
-					<canvas id="carrierFlightsChart"> </canvas>
-				</div>
-			</div>
-			<div id="tabs-6">
-				<div class="flightsCharts">
-					<canvas id="carrierDistanceChart"> </canvas>
-				</div>
-			</div>
-			<div id="tabs-7">
-				<div class="flightsCharts">
-					<canvas id="carrierAverageChart"> </canvas>
-				</div>
-			</div>
-			<div id="tabs-8">
-				<div class="flightsCharts">
-					<canvas id="yearTimeChart"> </canvas>
-				</div>
-			</div>
-			<div id="tabs-9">
-				<div class="flightsCharts">
-					<canvas id="yearTimeAverageChart"> </canvas>
-				</div>
-			</div>
-			<div id="tabs-10">
-				<div class="flightsCharts">
-					<canvas id="timeCarrierChart"> </canvas>
-				</div>
-			</div>
-			<div id="tabs-11">
-				<div class="flightsCharts">
-					<canvas id="timeCarrierAverageChart"> </canvas>
-				</div>
-			</div>
-			<div id="tabs-12">
-				<div id="allFlightsDiv">
-					<table id="allFlights" class="display">
+					</table>
+                </div>
+            </div>
+            <div id="tabs-2">
+                <div class="chart-grid">
+                    <div class="chart-card"><h2>Flights</h2><canvas id="yearFlightsChart"></canvas></div>
+                    <div class="chart-card"><h2>Distance (km)</h2><canvas id="yearDistanceChart"></canvas></div>
+                    <div class="chart-card"><h2>Average distance (km)</h2><canvas id="yearAverageChart"></canvas></div>
+                    <div class="chart-card"><h2>Time (hours)</h2><canvas id="yearTimeChart"></canvas></div>
+                    <div class="chart-card"><h2>Average time (hours)</h2><canvas id="yearTimeAverageChart"></canvas></div>
+                </div>
+            </div>
+            <div id="tabs-3">
+                <div class="chart-grid">
+                    <div class="chart-card"><h2>Flights</h2><canvas id="carrierFlightsChart"></canvas></div>
+                    <div class="chart-card"><h2>Distance (km)</h2><canvas id="carrierDistanceChart"></canvas></div>
+                    <div class="chart-card"><h2>Average distance (km)</h2><canvas id="carrierAverageChart"></canvas></div>
+                    <div class="chart-card"><h2>Time (hours)</h2><canvas id="timeCarrierChart"></canvas></div>
+                    <div class="chart-card"><h2>Average time (hours)</h2><canvas id="timeCarrierAverageChart"></canvas></div>
+                </div>
+            </div>
+            <div id="tabs-4">
+                <div id="allFlightsDiv" class="table-card">
+<table id="allFlights" class="display">
 						<thead>
 							<tr>
 								<th>Date</th>
@@ -129,11 +94,11 @@
 							</tr>
 						</thead>
 					</table>
-				</div>
-			</div>
-			<div id="tabs-13">
-				<div id="airportsSummaryDiv">
-					<table id="airportsSummary" class="display">
+                </div>
+            </div>
+            <div id="tabs-5">
+                <div id="airportsSummaryDiv" class="table-card">
+<table id="airportsSummary" class="display">
 						<thead>
 						<tr>
 							<th>Name</th>
@@ -143,10 +108,10 @@
 						</tr>
 						</thead>
 					</table>
-				</div>
-			</div>
-		</div>
-	</div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script>

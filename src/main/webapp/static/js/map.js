@@ -2,83 +2,22 @@ var DEFAULT_ANIMATION_SPEED = 3000;
 var MAP_CONTAINER = "map-canvas";
 var DATA_MAP_CONTAINER ="datamaps-container";
 var BUBBLE_RADIUS = 10;
-var BUBBLE_COLOR_ORIGIN = "#CADCFC";//"rgba(184,33,58, 0.75)";
-var BUBBLE_COLOR_DESTINATION = "#CADCFC";//"rgba(184,33,58, 0.75)";//"rgba(255, 0, 0, 0.75)";
-var BUBBLE_COLOR_POINT = "#00246B";
+var BUBBLE_COLOR_ORIGIN = "#DBEAFE";//"rgba(184,33,58, 0.75)";
+var BUBBLE_COLOR_DESTINATION = "#DBEAFE";//"rgba(184,33,58, 0.75)";//"rgba(255, 0, 0, 0.75)";
+var BUBBLE_COLOR_POINT = "#0B2E59";
 var MAXIMUM_NUMBER_OF_ARCHES = 0; // if 0 --> no maximum number of arches
-var FILL_COLOR = "rgb(211, 216, 222)";
+var FILL_COLOR = "#E2E8F0";
 var YEARS = []; // filled from the flights
-var YEARS_PER_ROW = 4;
-
-function getColorArray() {
-
-    var colors = new Array();
-
-    for(var i = 0;i < YEARS.length;i++) {
-        if(i == 0) {
-            colors[i] = getRandomColor();
-        } else {
-            var previousColor = colors[i - 1];
-            var color;
-            do {
-                color = getRandomColor();
-            } while(!colorIsValid(previousColor, color));
-            colors[i] = color;
-        }
-    }
-    return colors;
-}
-
-function getRandomColor() {
-    var letters = '0123456789ABCDEF';
-    var color = "";
-    for (var i = 0; i < 6; i++) {
-        color += letters[Math.floor(Math.random() * 16)];
-    }
-    return color;
-}
-
-function colorIsValid(hex1, hex2) {
-    // get red/green/blue int values of hex1
-    var r1 = parseInt(hex1.substring(0, 2), 16);
-    var g1 = parseInt(hex1.substring(2, 4), 16);
-    var b1 = parseInt(hex1.substring(4, 6), 16);
-    // get red/green/blue int values of hex2
-    var r2 = parseInt(hex2.substring(0, 2), 16);
-    var g2 = parseInt(hex2.substring(2, 4), 16);
-    var b2 = parseInt(hex2.substring(4, 6), 16);
-
-    if(colorIsTooDarkOrTooLight(r2, g2, b2)) {
-        return false;
-    }
-
-    // calculate differences between reds, greens and blues
-    var r = 255 - Math.abs(r1 - r2);
-    var g = 255 - Math.abs(g1 - g2);
-    var b = 255 - Math.abs(b1 - b2);
-    // limit differences between 0 and 1
-    r /= 255;
-    g /= 255;
-    b /= 255;
-    // 0 means opposite colors, 1 means same colors
-    return (r + g + b) / 3 < 0.5;
-}
-
-function colorIsTooDarkOrTooLight(r, g, b) {
-    var darkness = 0.2126 * r + 0.7152 * g + 0.0722 * b; // per ITU-R BT.709
-    return darkness < 90 && darkness < 120;
-}
+// One color per year, repeated when there are more years than colors
+var YEAR_PALETTE = ["#2563EB", "#F59E0B", "#10B981", "#EF4444", "#8B5CF6", "#06B6D4",
+    "#EC4899", "#84CC16", "#F97316", "#0B2E59", "#14B8A6", "#A16207"];
 
 var YEARS_COLORS = [];
 
 function getYearsColors() {
-    var colorArray = getColorArray();
-    var yearsColors = new Array();
-
-    $.each(YEARS, function (i, year) {
-        yearsColors.push({"year":YEARS[i], "color": "#" + colorArray[i]})
+    return YEARS.map(function (year, i) {
+        return {"year": year, "color": YEAR_PALETTE[i % YEAR_PALETTE.length]};
     });
-    return yearsColors;
 }
 
 var currentPointers = [];
@@ -116,16 +55,18 @@ function getFlightYears(flights) {
     return Array.from(new Set(years)).sort();
 }
 
-// Adds the year cells above the All / Clear / Animated row
+// Adds one button for each year
 function createYearFilters() {
-    var $lastRow = $("#checkAll").closest("tr");
-    var $row;
-
     $.each(YEARS, function (i, year) {
-        if (i % YEARS_PER_ROW === 0) {
-            $row = $("<tr>").insertBefore($lastRow);
-        }
-        $("<td>").attr("id", "checkYear" + year).text(year).appendTo($row);
+        $("<button type='button'>").attr("id", "checkYear" + year).text(year).appendTo("#yearFilters");
+    });
+}
+
+// Selected years are filled with their color, the others are grey
+function paintYearButton($button, year, selected) {
+    $button.css({
+        "background-color": selected ? getColor(year) : FILL_COLOR,
+        "color": selected ? "#FFFFFF" : ""
     });
 }
 
@@ -325,7 +266,7 @@ function setEvents() {
 
 		if($.inArray(year, selectedYears) >= 0) {
 			
-			$(this).css('background-color', FILL_COLOR);
+			paintYearButton($(this), year, false);
 			selectedYears.splice(selectedYears.indexOf(year), 1);
 			
 			if(selectedYears.length <= 0) {
@@ -340,7 +281,7 @@ function setEvents() {
 				});
 			}			
 		} else {
-			$(this).css('background-color', getColor(year));
+			paintYearButton($(this), year, true);
 			selectedYears.push(year);
 			
 			if(animated) {
@@ -370,8 +311,8 @@ function setEvents() {
 		
 		selectedYears = [];		
 		
-		$("[id^=checkYear]").each(function() {			
-			$(this).css('background-color', FILL_COLOR);
+		$("[id^=checkYear]").each(function() {
+			paintYearButton($(this), null, false);
 		});
 		
 		hideFlightPanel();
@@ -426,7 +367,7 @@ function checkAllYearsSelectors() {
 
 		var year = id.substring(id.indexOf("checkYear") + 9);
 
-		$(this).css('background-color', getColor(year));
+		paintYearButton($(this), year, true);
 		
 		selectedYears.push(year);
 	});
