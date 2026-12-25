@@ -1,63 +1,38 @@
-<!--
-Author: W3layouts
-Author URL: http://w3layouts.com
-License: Creative Commons Attribution 3.0 Unported
-License URL: http://creativecommons.org/licenses/by/3.0/
--->
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org" lang="en">
 <head>
+    <title>Travel Stats - Login</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <link rel="stylesheet" type="text/css" href="static/css/genericStyle.css">
     <link rel="stylesheet" type="text/css" href="static/css/loginStyle.css">
-
-    <script type="text/javascript" src="static/js/jquery-2.1.3.min.js"></script>
 </head>
 
 <body>
-<div class="welcomeMessage">
-    Welcome to <f class="appName">Travel Stats</f>
-</div>
-<div class="main">
-    <div class="login">
-        <div class="inset">
-            <!-----start-main---->
-            <form th:action="@{/login}" method="post">
+<main class="login-card">
+    <h1>Travel Stats</h1>
+    <p class="subtitle">Sign in to see your flights and places</p>
 
-                <div th:if="${param.error}" class="login-error">
-                    Invalid username/password
-                </div>
-                <div>
-                    <span><label>Username</label></span>
-                    <span><input name="username" type="text" class="textbox" id="active"></span>
-                </div>
-                <div>
-                    <span><label>Password</label></span>
-                    <span><input name="password" type="password" class="password"></span>
-                </div>
-                <div class="sign">
-                    <div class="submit">
-                        <input type="submit" value="LOGIN" >
-                    </div>
-                    <span class="forget-pass">
-							<a href="#">Forgot Password?</a>
-						</span>
-                    <div class="clear"> </div>
-                </div>
-                <div th:if="${param.logout}" class="logout-success">
-                    You have been logged out successfully
-                </div>
-            </form>
-        </div>
+    <div th:if="${param.error}" class="message login-error" role="alert">
+        Invalid username/password
     </div>
-    <!-----//end-main---->
-</div>
-<!-----start-copyright---->
-<div class="copy-right">
-    <p>Template by <a href="http://w3layouts.com">w3layouts</a></p>
-</div>
-<div id="trebolLogoDiv">
-    Powered by <img src="static/images/trebolLogo.svg" class="trebolLogo">
-</div>
-<!-----//end-copyright---->
+    <div th:if="${param.logout}" class="message logout-success" role="status">
+        You have been logged out successfully
+    </div>
+
+    <form th:action="@{/login}" method="post">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+        <button type="submit">Log in</button>
+    </form>
+</main>
+
+<footer class="powered-by">
+    Powered by <img src="static/images/trebolLogo.svg" alt="Trebol">
+</footer>
 </body>
 </html>
