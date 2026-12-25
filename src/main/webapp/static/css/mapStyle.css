@@ -14,8 +14,8 @@
 /* Floating card with the year filters */
 #filterPanel {
     position: absolute;
-    top: var(--space-md);
-    right: var(--space-md);
+    bottom: var(--space-md);
+    left: var(--space-md);
     max-height: calc(100% - 160px);
     overflow-y: auto;
     padding: 12px;
@@ -56,4 +56,12 @@
 #filterPanel .checkAnimated-selected {
     color: var(--color-surface);
     background: var(--color-primary);
+}
+
+/* On narrow screens, leave room below for the flight information card */
+@media (max-width: 1000px) {
+    #filterPanel {
+        bottom: 110px;
+        max-height: calc(100% - 130px);
+    }
 }
