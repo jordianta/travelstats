@@ -14,10 +14,11 @@ public class FlightServiceImpl implements FlightService {
 
     private final FlightRepository flightRepository;
     private final FlightMapper flightMapper;
+    private final CurrentUserProvider currentUserProvider;
 
     @Override
     public List<FlightDTO> getAllFlights() {
-        return flightRepository.findAllByOrderByDateAsc()
+        return flightRepository.findByUserOrderByDateAsc(currentUserProvider.getCurrentUser())
                                .stream()
                                .map(flightMapper::map)
                                .toList();
@@ -26,11 +27,12 @@ public class FlightServiceImpl implements FlightService {
     @Override
     public void createFlight(final FlightDTO flightDTO) {
         final var flight = flightMapper.map(flightDTO);
+        flight.setUser(currentUserProvider.getCurrentUser());
         flightRepository.save(flight);
     }
 
     @Override
     public void deleteFlight(final Long flightId) {
-        flightRepository.deleteById(flightId);
+        flightRepository.deleteByIdAndUser(flightId, currentUserProvider.getCurrentUser());
     }
 }

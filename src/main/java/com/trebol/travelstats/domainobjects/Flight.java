@@ -9,6 +9,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 import lombok.Data;
 
 import java.sql.Time;
@@ -42,4 +44,10 @@ public class Flight {
     private Time duration;
 
     private String number;
+
+    // Owner of the record. Excluded from equals/toString to avoid loading the user lazily.
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private User user;
 }

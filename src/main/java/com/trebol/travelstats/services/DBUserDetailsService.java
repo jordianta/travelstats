@@ -26,6 +26,10 @@ public class DBUserDetailsService implements UserDetailsService {
     @Transactional
     public UserDetails loadUserByUsername(final String userName) throws UsernameNotFoundException {
         final var user = userService.findByUserName(userName);
+        if (user == null) {
+            // Spring Security reports this to the client as a regular failed login
+            throw new UsernameNotFoundException("User not found: " + userName);
+        }
         final var authorities = getUserAuthority(Set.of(user.getRole()));
         return buildUserForAuthentication(user, authorities);
     }

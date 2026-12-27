@@ -22,12 +22,13 @@ import static java.util.stream.Collectors.groupingBy;
 public class StatisticsServiceImpl implements StatisticsService {
 
     private final FlightRepository flightRepository;
+    private final CurrentUserProvider currentUserProvider;
 
     @Override
     public List<StatsByCarrierDTO> getFlightsByCarrier() {
         final List<StatsByCarrierDTO> statsByCarrierDTOList = new ArrayList<>();
 
-        flightRepository.findAll()
+        findCurrentUserFlights()
                         .stream()
                         .collect(groupingBy(Flight::getCarrier))
                         .forEach((carrier, flights) -> statsByCarrierDTOList.add(createStatsByCarrierDTO(carrier, flights)));
@@ -43,7 +44,7 @@ public class StatisticsServiceImpl implements StatisticsService {
 
         final List<StatsByYearDTO> statsByYearDTOList = new ArrayList<>();
 
-        flightRepository.findAll()
+        findCurrentUserFlights()
                         .stream()
                         .collect(groupingBy(getYearFromFlight()))
                         .forEach((year, flights) -> statsByYearDTOList.add(createStatsByYearDTO(year, flights)));
@@ -57,7 +58,7 @@ public class StatisticsServiceImpl implements StatisticsService {
     public List<StatsByAirportDTO> getAirports() {
         final var airports = new HashMap<String, StatsByAirportDTO>();
 
-        flightRepository.findAll()
+        findCurrentUserFlights()
                         .forEach(flight -> {
                             airports.computeIfAbsent(flight.getOrigin().getIataCode(), iataCode -> new StatsByAirportDTO(iataCode, flight.getOrigin().getName())).increaseOrigin();
                             airports.computeIfAbsent(flight.getDestination().getIataCode(), iataCode -> new StatsByAirportDTO(iataCode, flight.getDestination().getName())).increaseDestination();
@@ -68,6 +69,10 @@ public class StatisticsServiceImpl implements StatisticsService {
                        .toList();
     }
 
+
+    private List<Flight> findCurrentUserFlights() {
+        return flightRepository.findByUser(currentUserProvider.getCurrentUser());
+    }
 
     private Function<Flight, Integer> getYearFromFlight() {
         return flight -> flight.getDate().getYear();

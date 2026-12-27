@@ -1,5 +1,6 @@
 package com.trebol.travelstats.services;
 
+import com.trebol.travelstats.domainobjects.User;
 import com.trebol.travelstats.datatransferobjects.FlightDTO;
 import com.trebol.travelstats.domainobjects.Flight;
 import com.trebol.travelstats.mappers.AirportMapperImpl;
@@ -37,7 +38,6 @@ class FlightServiceImplTest {
     private static final List<FlightDTO> FLIGHTS_EXPECTED = TestUtils.createFlightDTOList();
 
     private final ArgumentCaptor<Flight> createArgumentCaptor = ArgumentCaptor.forClass(Flight.class);
-    private final ArgumentCaptor<Long> deleteArgumentCaptor = ArgumentCaptor.forClass(Long.class);
 
     @Mock
     private FlightRepository flightRepository;
@@ -47,15 +47,21 @@ class FlightServiceImplTest {
 
     private FlightService flightService;
 
+    @Mock
+    private CurrentUserProvider currentUserProvider;
+
+    private final User user = new User();
+
     @BeforeEach
     void setUp() {
-        flightService = new FlightServiceImpl(flightRepository, flightMapper);
+        when(currentUserProvider.getCurrentUser()).thenReturn(user);
+        flightService = new FlightServiceImpl(flightRepository, flightMapper, currentUserProvider);
     }
 
     @Test
     void getAllFlights() {
         // given
-        when(flightRepository.findAllByOrderByDateAsc()).thenReturn(FLIGHTS_FROM_DB);
+        when(flightRepository.findByUserOrderByDateAsc(user)).thenReturn(FLIGHTS_FROM_DB);
 
         // when
         final var allFlights = flightService.getAllFlights();
@@ -67,7 +73,7 @@ class FlightServiceImplTest {
     @Test
     void getAllFlights_WithEmptyList() {
         // given
-        when(flightRepository.findAllByOrderByDateAsc()).thenReturn(Collections.emptyList());
+        when(flightRepository.findByUserOrderByDateAsc(user)).thenReturn(Collections.emptyList());
 
         // when
         final var allFlights = flightService.getAllFlights();
@@ -87,6 +93,7 @@ class FlightServiceImplTest {
         // then
         verify(flightRepository, times(1)).save(createArgumentCaptor.capture());
         final var flightStored = createArgumentCaptor.getValue();
+        assertEquals(user, flightStored.getUser());
         assertEquals(flightDTO.number(), flightStored.getNumber());
         assertEquals(flightDTO.distance(), flightStored.getDistance());
         assertEquals(flightDTO.carrier().iataCode(), flightStored.getCarrier().getIataCode());
@@ -103,9 +110,7 @@ class FlightServiceImplTest {
         flightService.deleteFlight(flightId);
 
         // then
-        verify(flightRepository, times(1)).deleteById(deleteArgumentCaptor.capture());
-        final var flightIdRemoved = deleteArgumentCaptor.getValue();
-        assertEquals(flightId, flightIdRemoved);
+        verify(flightRepository).deleteByIdAndUser(flightId, user);
     }
 
 }

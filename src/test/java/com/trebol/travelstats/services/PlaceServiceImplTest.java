@@ -1,5 +1,6 @@
 package com.trebol.travelstats.services;
 
+import com.trebol.travelstats.domainobjects.User;
 import com.trebol.travelstats.datatransferobjects.PlaceDTO;
 import com.trebol.travelstats.domainobjects.Place;
 import com.trebol.travelstats.mappers.PlaceMapper;
@@ -40,15 +41,21 @@ class PlaceServiceImplTest {
 
     private PlaceService placeService;
 
+    @Mock
+    private CurrentUserProvider currentUserProvider;
+
+    private final User user = new User();
+
     @BeforeEach
     void setUp() {
-        placeService = new PlaceServiceImpl(placeRepository, placeMapper);
+        when(currentUserProvider.getCurrentUser()).thenReturn(user);
+        placeService = new PlaceServiceImpl(placeRepository, placeMapper, currentUserProvider);
     }
 
     @Test
     void getAllPlaces() {
         // given
-        when(placeRepository.findAll()).thenReturn(PLACES_FROM_DB);
+        when(placeRepository.findByUser(user)).thenReturn(PLACES_FROM_DB);
 
         // when
         final var allCountries = placeService.getAllPlaces();
@@ -60,7 +67,7 @@ class PlaceServiceImplTest {
     @Test
     void getAllCountries_WithEmptyList() {
         // given
-        when(placeRepository.findAll()).thenReturn(List.of());
+        when(placeRepository.findByUser(user)).thenReturn(List.of());
 
         // when
         final var allCountries = placeService.getAllPlaces();
@@ -75,7 +82,7 @@ class PlaceServiceImplTest {
         placeService.deleteById(1L);
 
         // then
-        verify(placeRepository).deleteById(1L);
+        verify(placeRepository).deleteByIdAndUser(1L, user);
     }
 
     @Test

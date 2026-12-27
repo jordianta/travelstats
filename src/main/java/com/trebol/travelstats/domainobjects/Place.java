@@ -1,5 +1,9 @@
 package com.trebol.travelstats.domainobjects;
 
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.FetchType;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 import lombok.Data;
 
 import jakarta.persistence.Column;
@@ -24,4 +28,10 @@ public class Place {
 
     @Column(nullable = false)
     private Float longitude;
+
+    // Owner of the record. Excluded from equals/toString to avoid loading the user lazily.
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private User user;
 }

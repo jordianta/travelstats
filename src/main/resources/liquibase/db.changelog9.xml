@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog/1.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog/1.9
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-1.9.xsd"
+        logicalFilePath="src/main/resources/liquibase/db.changelog9.xml">
+    <changeSet author="jordianta" id="add-flight-user-column">
+        <addColumn tableName="flight">
+            <column name="user_id" type="bigint"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="jordianta" id="assign-flight-owner">
+        <!-- Existing data belongs to the first user created -->
+        <sql>UPDATE flight SET user_id = (SELECT MIN(id) FROM user)</sql>
+    </changeSet>
+    <changeSet author="jordianta" id="require-flight-owner">
+        <addNotNullConstraint tableName="flight" columnName="user_id" columnDataType="bigint"/>
+        <addForeignKeyConstraint constraintName="fk_flight_user"
+                                 baseTableName="flight" baseColumnNames="user_id"
+                                 referencedTableName="user" referencedColumnNames="id"/>
+    </changeSet>
+    <changeSet author="jordianta" id="add-place-user-column">
+        <addColumn tableName="place">
+            <column name="user_id" type="bigint"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="jordianta" id="assign-place-owner">
+        <!-- Existing data belongs to the first user created -->
+        <sql>UPDATE place SET user_id = (SELECT MIN(id) FROM user)</sql>
+    </changeSet>
+    <changeSet author="jordianta" id="require-place-owner">
+        <addNotNullConstraint tableName="place" columnName="user_id" columnDataType="bigint"/>
+        <addForeignKeyConstraint constraintName="fk_place_user"
+                                 baseTableName="place" baseColumnNames="user_id"
+                                 referencedTableName="user" referencedColumnNames="id"/>
+    </changeSet>
+</databaseChangeLog>
