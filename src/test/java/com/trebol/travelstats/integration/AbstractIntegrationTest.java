@@ -20,9 +20,9 @@ import static org.springframework.test.annotation.DirtiesContext.ClassMode.AFTER
                 "classpath:sql/insert_countries.sql",
                 "classpath:sql/insert_airports.sql",
                 "classpath:sql/insert_carriers.sql",
-                "classpath:sql/insert_flights.sql",
                 "classpath:sql/insert_roles.sql",
-                "classpath:sql/insert_users.sql"})
+                "classpath:sql/insert_users.sql",
+                "classpath:sql/insert_flights.sql"})
 @SpringBootTest(classes = TravelStatsApplication.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @DirtiesContext(classMode = AFTER_EACH_TEST_METHOD)
 public abstract class AbstractIntegrationTest {
@@ -44,12 +44,16 @@ public abstract class AbstractIntegrationTest {
     }
 
     protected RequestSpecification createGiven() {
+        return createGivenFor("test_user");
+    }
+
+    protected RequestSpecification createGivenFor(final String userName) {
         return given()
                 .accept(ContentType.JSON)
                 .spec(requestSpecification)
                 .auth()
                 .form(
-                        "test_user",
+                        userName,
                         "test_password",
                         new FormAuthConfig("/login", "username", "password"));
     }

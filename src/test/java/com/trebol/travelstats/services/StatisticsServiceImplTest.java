@@ -1,5 +1,6 @@
 package com.trebol.travelstats.services;
 
+import com.trebol.travelstats.domainobjects.User;
 import com.trebol.travelstats.domainobjects.Flight;
 import com.trebol.travelstats.repositories.FlightRepository;
 import com.trebol.travelstats.utils.TestUtils;
@@ -24,9 +25,15 @@ class StatisticsServiceImplTest {
     private FlightRepository flightRepository;
 
 
+    @Mock
+    private CurrentUserProvider currentUserProvider;
+
+    private final User user = new User();
+
     @BeforeEach
     void setUp() {
-        statisticsService = new StatisticsServiceImpl(flightRepository);
+        when(currentUserProvider.getCurrentUser()).thenReturn(user);
+        statisticsService = new StatisticsServiceImpl(flightRepository, currentUserProvider);
     }
 
 
@@ -43,7 +50,7 @@ class StatisticsServiceImplTest {
         final List<Flight> flightList = new ArrayList<>(flightList1);
         flightList.addAll(flightList2);
 
-        when(flightRepository.findAll()).thenReturn(flightList);
+        when(flightRepository.findByUser(user)).thenReturn(flightList);
 
         // when
         final var statsByCarrierDTOList = statisticsService.getFlightsByCarrier();
@@ -73,7 +80,7 @@ class StatisticsServiceImplTest {
         final List<Flight> flightList = new ArrayList<>(flightList1);
         flightList.addAll(flightList2);
 
-        when(flightRepository.findAll()).thenReturn(flightList);
+        when(flightRepository.findByUser(user)).thenReturn(flightList);
 
         // when
         final var statsByYearDTOList = statisticsService.getFlightsByYear();

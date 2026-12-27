@@ -1,2 +1,2 @@
-INSERT INTO flight (origin_id, destination_id, carrier_id, date, distance, duration, number) VALUES (578, 3408, 209, '1996-08-15', 7000, '08:00:00', 'AA23');
-INSERT INTO flight (origin_id, destination_id, carrier_id, date, distance, duration, number) VALUES (3408, 578, 845, '1996-08-23', 7100, '08:30:00', 'QF543');
+INSERT INTO flight (origin_id, destination_id, carrier_id, date, distance, duration, number, user_id) VALUES (578, 3408, 209, '1996-08-15', 7000, '08:00:00', 'AA23', 1);
+INSERT INTO flight (origin_id, destination_id, carrier_id, date, distance, duration, number, user_id) VALUES (3408, 578, 845, '1996-08-23', 7100, '08:30:00', 'QF543', 1);

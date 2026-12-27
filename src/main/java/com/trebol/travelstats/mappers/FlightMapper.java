@@ -17,6 +17,9 @@ public interface FlightMapper {
 
     DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
+    // The id and the owner are never taken from the client
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "user", ignore = true)
     @Mapping(target = "date", source = "date", qualifiedByName = "stringToLocalDateTime")
     Flight map(FlightDTO flightDTO);
 

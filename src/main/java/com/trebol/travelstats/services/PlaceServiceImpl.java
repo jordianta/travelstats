@@ -14,10 +14,11 @@ public class PlaceServiceImpl implements PlaceService {
 
     private final PlaceRepository placeRepository;
     private final PlaceMapper placeMapper;
+    private final CurrentUserProvider currentUserProvider;
 
     @Override
     public List<PlaceDTO> getAllPlaces() {
-        return placeRepository.findAll()
+        return placeRepository.findByUser(currentUserProvider.getCurrentUser())
                               .stream()
                               .map(placeMapper::map)
                               .toList();
@@ -25,11 +26,13 @@ public class PlaceServiceImpl implements PlaceService {
 
     @Override
     public void deleteById(final Long id) {
-        placeRepository.deleteById(id);
+        placeRepository.deleteByIdAndUser(id, currentUserProvider.getCurrentUser());
     }
 
     @Override
     public void add(final PlaceDTO placeDTO) {
-        placeRepository.save(placeMapper.map(placeDTO));
+        final var place = placeMapper.map(placeDTO);
+        place.setUser(currentUserProvider.getCurrentUser());
+        placeRepository.save(place);
     }
 }
