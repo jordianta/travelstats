@@ -5,6 +5,8 @@ function initializeAll() {
         addFlight();
     });
 
+    $('#swapAirports').on('click', swapAirports);
+
 
     $.when(loadJson("/api/airports"), loadJson("/api/carriers"))
         .done(function (airportsResponse, carriersResponse) {
@@ -16,6 +18,22 @@ function initializeAll() {
             createSelectOptionsForCarriers(carriers);
             setFieldHelpers(airports, carriers);
         });
+}
+
+function swapAirports() {
+    var origin = $("#origin").val();
+
+    setAirport("origin", $("#destination").val());
+    setAirport("destination", origin);
+}
+
+// The combobox hides the select, so its visible text must be updated too
+function setAirport(selectId, airportId) {
+    var $select = $("#" + selectId);
+    $select.val(airportId);
+
+    var text = airportId ? $select.find("option:selected").text() : "";
+    $select.next(".custom-combobox").find("input").val(text);
 }
 
 // Clicking "distance" or "number" fills them in from the selected values
