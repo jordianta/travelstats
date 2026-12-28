@@ -11,7 +11,7 @@
         <java.version>25</java.version>
         <maven.compiler.target>${java.version}</maven.compiler.target>
         <org.mapstruct.version>1.6.3</org.mapstruct.version>
-        <mysql-connector-java.version>8.0.30</mysql-connector-java.version>
+        <mysql-connector-java.version>8.0.33</mysql-connector-java.version>
         <gson.version>2.10</gson.version>
         <jackson-datatype-jsr310.version>2.14.0</jackson-datatype-jsr310.version>
         <lombok.version>1.18.48</lombok.version>
