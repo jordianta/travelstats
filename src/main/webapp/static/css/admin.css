@@ -1,0 +1,56 @@
+/* Admin panel */
+.admin-card {
+    box-sizing: border-box;
+    width: calc(100% - 2 * var(--space-md));
+    max-width: 1200px;
+    margin: var(--space-md) auto;
+    padding: var(--space-md);
+    overflow-x: auto;
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+.admin-card h1 {
+    margin: 0 0 var(--space-md);
+    padding: 0;
+    color: var(--color-navy);
+    font-size: 24px;
+}
+
+.admin-card[hidden], .flight-card[hidden] {
+    display: none;
+}
+
+#adminFlights {
+    width: 100% !important;
+    font-size: 13px;
+}
+
+#adminFlights th {
+    color: var(--color-navy);
+    font-weight: 600;
+    text-align: left;
+}
+
+#adminFlights td:last-child {
+    white-space: nowrap;
+}
+
+#adminFlights button, .flight-form button.secondary {
+    padding: 4px 10px;
+    color: var(--color-primary);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+#adminFlights button.delete {
+    color: var(--color-danger);
+}
+
+.flight-form button.secondary {
+    width: 100%;
+    padding: 10px;
+}

@@ -16,6 +16,7 @@
     <script type="text/javascript" src="static/js/jquery-ui-1.11.4.custom/jquery-ui.min.js"></script>
     <script type="text/javascript" src="static/js/jquery.serialize-object.min.js"></script>
     <script type="text/javascript" src="static/js/datatables/jquery.dataTables.js"></script>
+    <script type="text/javascript" src="static/js/flightForm.js"></script>
     <script type="text/javascript" src="static/js/addFlight.js"></script>
     <script type="text/javascript" src="static/js/utils.js"></script>
     <script type="text/javascript" src="static/js/menu.js"></script>
@@ -31,17 +32,10 @@
 
     <div id="main">
 
-        <div id="addFlight" class="addFlight">
+        <div class="flight-card">
             <h1>Add a new flight</h1>
-            <form id="addFlightForm">
-                <div class="field wide"><label for="origin">Origin</label><select id="origin" name="origin[id]"></select></div>
-                <div class="field wide swap"><button type="button" id="swapAirports" title="Swap origin and destination">&#8645; Swap</button></div>
-                <div class="field wide"><label for="destination">Destination</label><select id="destination" name="destination[id]"></select></div>
-                <div class="field wide"><label for="carrier">Carrier</label><select id="carrier" name="carrier[id]"></select></div>
-                <div class="field"><label for="date">Date</label><input type="date" id="date" name="date" required/></div>
-                <div class="field"><label for="number">Flight number</label><input type="text" id="number" name="number" placeholder="Click to add the carrier code"/></div>
-                <div class="field"><label for="distance">Distance (km)</label><input type="text" id="distance" name="distance" inputmode="numeric" placeholder="Click to calculate"/></div>
-                <div class="field"><label for="duration">Duration</label><input type="text" id="duration" name="duration" placeholder="hh:mm:ss"/></div>
+            <form id="addFlightForm" class="flight-form">
+                <th:block th:replace="~{flightFields::fields}"></th:block>
                 <div class="field wide actions"><input type="submit" value="Add flight"/></div>
             </form>
         </div>
