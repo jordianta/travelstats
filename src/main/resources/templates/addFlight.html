@@ -42,6 +42,21 @@
     </div>
 </div>
 
+<dialog id="flightAddedDialog" class="flight-dialog" aria-labelledby="flightAddedTitle">
+    <div class="flight-dialog-icon" aria-hidden="true">&#10003;</div>
+    <h2 id="flightAddedTitle">Flight added</h2>
+    <p class="flight-dialog-route">
+        <span id="addedOrigin"></span>
+        <span class="flight-dialog-arrow" aria-label="to">&#8595;</span>
+        <span id="addedDestination"></span>
+    </p>
+    <p id="addedDetails" class="flight-dialog-details"></p>
+    <div class="flight-dialog-actions">
+        <button type="button" id="newFlight" class="primary" autofocus>Add another flight</button>
+        <button type="button" id="returnFlight">Add return flight</button>
+    </div>
+</dialog>
+
 <script>
     initializeAll();
 </script>
