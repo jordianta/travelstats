@@ -94,3 +94,11 @@ table.admin-table {
     max-height: 240px;
     overflow-y: auto;
 }
+
+/* The export is an action, not a section: keep it apart */
+.admin-nav a.export {
+    margin-left: auto;
+    color: var(--color-primary);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+}
