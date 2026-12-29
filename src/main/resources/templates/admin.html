@@ -34,9 +34,11 @@
 
     <div id="main">
 
+        <div th:replace="~{adminNav::sections}"></div>
+
         <section id="flightList" class="admin-card">
             <h1>Flights</h1>
-            <table id="adminFlights" class="display">
+            <table id="adminFlights" class="display admin-table">
                 <thead>
                 <tr>
                     <th>User</th>

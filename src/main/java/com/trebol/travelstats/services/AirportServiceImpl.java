@@ -19,7 +19,7 @@ public class AirportServiceImpl implements AirportService {
     @Override
     @Cacheable("airports")
     public List<AirportDTO> getAllAirports() {
-        return airportRepository.findAll()
+        return airportRepository.findByDeletedFalse()
                                 .stream()
                                 .map(airportMapper::map)
                                 .toList();

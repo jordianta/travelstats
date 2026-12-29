@@ -1,6 +1,7 @@
 package com.trebol.travelstats.domainobjects;
 
 import lombok.Data;
+import org.hibernate.annotations.ColumnDefault;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -35,4 +36,9 @@ public class Airport {
 
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     private Country country;
+
+    // Deleted airports are kept, but they can no longer be selected
+    @Column(nullable = false)
+    @ColumnDefault("false")
+    private boolean deleted;
 }

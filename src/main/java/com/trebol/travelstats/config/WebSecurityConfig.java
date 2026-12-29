@@ -27,7 +27,7 @@ public class WebSecurityConfig {
         return httpSecurity.authorizeHttpRequests(auth -> auth
                                    .requestMatchers("/login").permitAll()
                                    .requestMatchers("/static/**").permitAll()
-                                   .requestMatchers("/admin/**", "/api/admin/**").hasAuthority("ADMIN")
+                                   .requestMatchers("/admin/**", "/adminAirports", "/api/admin/**").hasAuthority("ADMIN")
                                    .anyRequest().authenticated()
                            )
                            .formLogin(formLogin -> formLogin

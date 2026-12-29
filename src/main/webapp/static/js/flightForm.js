@@ -79,7 +79,7 @@ function createSelectOptionsForAirports(airports, selectId) {
     $select.append('<option></option>');
 
     $.each(airports, function (index, airport) {
-        $select.append('<option value=' + airport.id + '>' + airport.name + ' (' + airport.iataCode + ')</option>');
+        $select.append($('<option>').val(airport.id).text(airport.name + ' (' + airport.iataCode + ')'));
     });
 
     setAutocompleteCapabilities(selectId);

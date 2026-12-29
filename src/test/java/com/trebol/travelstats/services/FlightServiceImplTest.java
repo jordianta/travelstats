@@ -8,6 +8,7 @@ import com.trebol.travelstats.mappers.CarrierMapperImpl;
 import com.trebol.travelstats.mappers.CountryMapperImpl;
 import com.trebol.travelstats.mappers.FlightMapper;
 import com.trebol.travelstats.mappers.FlightMapperImpl;
+import com.trebol.travelstats.repositories.AirportRepository;
 import com.trebol.travelstats.repositories.FlightRepository;
 import com.trebol.travelstats.utils.TestUtils;
 import org.junit.jupiter.api.BeforeEach;
@@ -50,12 +51,15 @@ class FlightServiceImplTest {
     @Mock
     private CurrentUserProvider currentUserProvider;
 
+    @Mock
+    private AirportRepository airportRepository;
+
     private final User user = new User();
 
     @BeforeEach
     void setUp() {
         when(currentUserProvider.getCurrentUser()).thenReturn(user);
-        flightService = new FlightServiceImpl(flightRepository, flightMapper, currentUserProvider);
+        flightService = new FlightServiceImpl(flightRepository, flightMapper, currentUserProvider, airportRepository);
     }
 
     @Test

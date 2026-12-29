@@ -80,6 +80,7 @@ function editFlight(row) {
     editedFlightId = flight.id;
 
     $('#editOwner').text(row.owner);
+    addMissingAirports([flight.origin, flight.destination]);
     setAirport("origin", flight.origin.id);
     setAirport("destination", flight.destination.id);
     setAirport("carrier", flight.carrier.id);
@@ -91,6 +92,22 @@ function editFlight(row) {
 
     $('#flightList').prop('hidden', true);
     $('#flightEditor').prop('hidden', false);
+}
+
+// Deleted airports are not in the lists, so they are added just for this flight
+function addMissingAirports(airports) {
+    $('#origin, #destination').each(function () {
+        var $select = $(this);
+        $select.children('.deleted-airport').remove();
+
+        $.each(airports, function (i, airport) {
+            if (!$select.children('option[value="' + airport.id + '"]').length) {
+                $('<option class="deleted-airport">').val(airport.id)
+                    .text(airport.name + ' (' + airport.iataCode + ')')
+                    .appendTo($select);
+            }
+        });
+    });
 }
 
 function showList() {

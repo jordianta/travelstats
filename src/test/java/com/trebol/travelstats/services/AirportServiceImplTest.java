@@ -46,7 +46,7 @@ class AirportServiceImplTest {
     @Test
     void getAllAirports() {
         // given
-        when(airportRepository.findAll()).thenReturn(AIRPORTS_FROM_DB);
+        when(airportRepository.findByDeletedFalse()).thenReturn(AIRPORTS_FROM_DB);
 
         // when
         final var allAirports = airportService.getAllAirports();
@@ -58,7 +58,7 @@ class AirportServiceImplTest {
     @Test
     void getAllAirports_WithEmptyList() {
         // given
-        when(airportRepository.findAll()).thenReturn(Collections.emptyList());
+        when(airportRepository.findByDeletedFalse()).thenReturn(Collections.emptyList());
 
         // when
         final var allAirports = airportService.getAllAirports();

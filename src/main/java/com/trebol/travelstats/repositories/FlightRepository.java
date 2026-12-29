@@ -19,6 +19,10 @@ public interface FlightRepository extends JpaRepository<Flight, Long> {
     @EntityGraph(attributePaths = "user", type = EntityGraph.EntityGraphType.LOAD)
     List<Flight> findAllByOrderByDateDesc();
 
+    // Flights of all users that use an airport
+    @EntityGraph(attributePaths = "user", type = EntityGraph.EntityGraphType.LOAD)
+    List<Flight> findByOriginIdOrDestinationIdOrderByDateDesc(Long originId, Long destinationId);
+
     @Transactional
     void deleteByIdAndUser(Long id, User user);
 

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Airports</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="stylesheet" type="text/css" href="static/css/genericStyle.css">
+    <link rel="stylesheet" type="text/css" href="static/js/jquery-ui-1.11.4.custom/jquery-ui.css">
+    <link rel="stylesheet" type="text/css" href="static/css/menuStyle.css">
+    <link rel="stylesheet" type="text/css" href="static/css/addFlight.css">
+    <link rel="stylesheet" type="text/css"
+          href="http://netdna.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="static/css/datatables/jquery.dataTables.css">
+    <link rel="stylesheet" type="text/css" href="static/css/admin.css">
+
+    <script type="text/javascript" src="static/js/jquery-2.1.3.min.js"></script>
+    <script type="text/javascript" src="static/js/jquery-ui-1.11.4.custom/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="static/js/datatables/jquery.dataTables.js"></script>
+    <script type="text/javascript" src="static/js/adminAirports.js"></script>
+    <script type="text/javascript" src="static/js/utils.js"></script>
+    <script type="text/javascript" src="static/js/menu.js"></script>
+
+</head>
+
+<body>
+
+<div id="padre">
+
+    <div th:insert="~{menu::left-menu}"></div>
+
+    <div id="main">
+
+        <div th:replace="~{adminNav::sections}"></div>
+
+        <section id="airportList" class="admin-card">
+            <h1>Airports</h1>
+            <button type="button" id="newAirport">New airport</button>
+            <label class="admin-filter">Show
+                <select id="airportFilter">
+                    <option value="active">Active airports</option>
+                    <option value="deleted">Deleted airports</option>
+                </select>
+            </label>
+            <table id="adminAirports" class="display admin-table">
+                <thead>
+                <tr>
+                    <th>IATA</th>
+                    <th>Name</th>
+                    <th>City</th>
+                    <th>Country</th>
+                    <th>Latitude</th>
+                    <th>Longitude</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+            </table>
+        </section>
+
+        <div id="flightsWarning" hidden>
+            <p id="warningText"></p>
+            <ul id="warningFlights"></ul>
+        </div>
+
+        <div id="airportEditor" class="flight-card" hidden>
+            <h1 id="editorTitle"></h1>
+            <form id="airportForm" class="flight-form">
+                <div class="field wide"><label for="name">Name</label><input id="name" type="text" maxlength="100" required/></div>
+                <div class="field"><label for="city">City</label><input id="city" type="text" maxlength="100" required/></div>
+                <div class="field"><label for="iataCode">IATA code</label><input id="iataCode" type="text" maxlength="3" pattern="[A-Za-z]{3}" required/></div>
+                <div class="field"><label for="latitude">Latitude</label><input id="latitude" type="number" step="any" min="-90" max="90" required/></div>
+                <div class="field"><label for="longitude">Longitude</label><input id="longitude" type="number" step="any" min="-180" max="180" required/></div>
+                <div class="field wide"><label for="country">Country</label><select id="country" required></select></div>
+                <div class="field wide actions"><input type="submit" value="Save"/></div>
+                <div class="field wide actions"><button type="button" id="cancelEdit" class="secondary">Cancel</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    initializeAll();
+</script>
+</body>
+
+</html>
