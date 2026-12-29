@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <body>
 
@@ -12,6 +12,7 @@
 			<li><a href="placesMap"><i class="fa fa-map-marker"></i> Places Map</a></li>
 			<li><a href="statistics"><i class="fa fa-bar-chart"></i> Statistics</a></li>
 			<li><a href="addFlight"><i class="fa fa-plus-circle"></i> Add a flight</a></li>
+			<li sec:authorize="hasAuthority('ADMIN')"><a href="admin"><i class="fa fa-cog"></i> Admin</a></li>
 			<li class="logout"><a href="javascript:logout()"><i class="fa fa-sign-out"></i> Logout</a></li>
 		</ul>
 	</nav>

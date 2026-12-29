@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Fields of the flight form, shared by addFlight and admin -->
+<th:block th:fragment="fields">
+                <div class="field wide"><label for="origin">Origin</label><select id="origin" name="origin[id]"></select></div>
+                <div class="field wide swap"><button type="button" id="swapAirports" title="Swap origin and destination">&#8645; Swap</button></div>
+                <div class="field wide"><label for="destination">Destination</label><select id="destination" name="destination[id]"></select></div>
+                <div class="field wide"><label for="carrier">Carrier</label><select id="carrier" name="carrier[id]"></select></div>
+                <div class="field"><label for="date">Date</label><input type="date" id="date" name="date" required/></div>
+                <div class="field"><label for="number">Flight number</label><input type="text" id="number" name="number" placeholder="Click to add the carrier code"/></div>
+                <div class="field"><label for="distance">Distance (km)</label><input type="text" id="distance" name="distance" inputmode="numeric" placeholder="Click to calculate"/></div>
+                <div class="field"><label for="duration">Duration</label><input type="text" id="duration" name="duration" placeholder="hh:mm:ss"/></div>
+</th:block>
+
+</body>
+</html>

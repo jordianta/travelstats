@@ -9,7 +9,7 @@ import java.util.List;
 @Configuration
 public class MvcConfig implements WebMvcConfigurer {
 
-    private final List<String> pages = List.of("flightsMap", "placesMap", "addFlight", "places", "statistics", "login", "logout");
+    private final List<String> pages = List.of("flightsMap", "placesMap", "addFlight", "places", "statistics", "admin", "adminAirports", "login", "logout");
 
     public void addViewControllers(final ViewControllerRegistry registry) {
         registry.addViewController("/home").setViewName("flightsMap");

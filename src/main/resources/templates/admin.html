@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="stylesheet" type="text/css" href="static/css/genericStyle.css">
+    <link rel="stylesheet" type="text/css" href="static/js/jquery-ui-1.11.4.custom/jquery-ui.css">
+    <link rel="stylesheet" type="text/css" href="static/css/menuStyle.css">
+    <link rel="stylesheet" type="text/css" href="static/css/addFlight.css">
+    <link rel="stylesheet" type="text/css"
+          href="http://netdna.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="static/css/datatables/jquery.dataTables.css">
+    <link rel="stylesheet" type="text/css" href="static/css/admin.css">
+
+    <script type="text/javascript" src="static/js/jquery-2.1.3.min.js"></script>
+    <script type="text/javascript" src="static/js/jquery-ui-1.11.4.custom/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="static/js/jquery.serialize-object.min.js"></script>
+    <script type="text/javascript" src="static/js/datatables/jquery.dataTables.js"></script>
+    <script type="text/javascript" src="static/js/datatables/date-sort.js"></script>
+    <script type="text/javascript" src="static/js/flightForm.js"></script>
+    <script type="text/javascript" src="static/js/admin.js"></script>
+    <script type="text/javascript" src="static/js/utils.js"></script>
+    <script type="text/javascript" src="static/js/menu.js"></script>
+    <script type="text/javascript" src="static/js/geographiclib.js"></script>
+
+</head>
+
+<body>
+
+<div id="padre">
+
+    <div th:insert="~{menu::left-menu}"></div>
+
+    <div id="main">
+
+        <div th:replace="~{adminNav::sections}"></div>
+
+        <section id="flightList" class="admin-card">
+            <h1>Flights</h1>
+            <table id="adminFlights" class="display admin-table">
+                <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Date</th>
+                    <th>Number</th>
+                    <th>Origin</th>
+                    <th>Destination</th>
+                    <th>Carrier</th>
+                    <th>Distance</th>
+                    <th>Duration</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+            </table>
+        </section>
+
+        <div id="flightEditor" class="flight-card" hidden>
+            <h1>Edit flight of <span id="editOwner"></span></h1>
+            <form id="editFlightForm" class="flight-form">
+                <th:block th:replace="~{flightFields::fields}"></th:block>
+                <div class="field wide actions"><input type="submit" value="Save changes"/></div>
+                <div class="field wide actions"><button type="button" id="cancelEdit" class="secondary">Cancel</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    initializeAll();
+</script>
+</body>
+
+</html>

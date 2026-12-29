@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Sections of the admin panel -->
+<nav class="admin-nav" th:fragment="sections">
+    <a href="admin">Flights</a>
+    <a href="adminAirports">Airports</a>
+    <a class="export" href="api/admin/export" download>Export database</a>
+</nav>
+
+</body>
+</html>

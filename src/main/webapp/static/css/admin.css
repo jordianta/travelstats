@@ -1,0 +1,104 @@
+/* Admin panel */
+.admin-card {
+    box-sizing: border-box;
+    width: calc(100% - 2 * var(--space-md));
+    max-width: 1200px;
+    margin: var(--space-md) auto;
+    padding: var(--space-md);
+    overflow-x: auto;
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+.admin-card h1 {
+    margin: 0 0 var(--space-md);
+    padding: 0;
+    color: var(--color-navy);
+    font-size: 24px;
+}
+
+.admin-card[hidden], .flight-card[hidden] {
+    display: none;
+}
+
+table.admin-table {
+    width: 100% !important;
+    font-size: 13px;
+}
+
+.admin-table th {
+    color: var(--color-navy);
+    font-weight: 600;
+    text-align: left;
+}
+
+.admin-table td:last-child {
+    white-space: nowrap;
+}
+
+.admin-table button, #newAirport, .flight-form button.secondary {
+    padding: 4px 10px;
+    color: var(--color-primary);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.admin-table button.delete {
+    color: var(--color-danger);
+}
+
+.flight-form button.secondary {
+    width: 100%;
+    padding: 10px;
+}
+
+/* Links to the sections of the panel */
+.admin-nav {
+    display: flex;
+    gap: var(--space-sm);
+    max-width: 1200px;
+    margin: var(--space-md) auto 0;
+    padding: 0 var(--space-md);
+}
+
+.admin-nav a {
+    padding: var(--space-sm) 12px;
+    border-radius: var(--radius-sm);
+    color: var(--color-muted);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.admin-nav a.active {
+    background: var(--color-primary);
+    color: var(--color-surface);
+}
+
+.flight-form select {
+    width: 100%;
+    height: 40px;
+}
+
+/* Filter between active and deleted airports */
+.admin-filter {
+    margin-left: var(--space-md);
+    font-size: 14px;
+}
+
+/* Long lists of flights scroll inside the warning dialog */
+#warningFlights {
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+/* The export is an action, not a section: keep it apart */
+.admin-nav a.export {
+    margin-left: auto;
+    color: var(--color-primary);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+}

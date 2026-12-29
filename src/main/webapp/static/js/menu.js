@@ -7,5 +7,12 @@ $(document).ready(function () {
         page = 'flightsMap';
     }
 
+    $('.admin-nav a[href="' + page + '"]').addClass('active').attr('aria-current', 'page');
+
+    // All the admin sections belong to the "Admin" menu option
+    if (page === 'adminAirports') {
+        $('.topbar a[href="admin"]').addClass('active');
+    }
+
     $('.topbar a[href="' + page + '"]').addClass('active').attr('aria-current', 'page');
 });
